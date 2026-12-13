@@ -1,0 +1,6 @@
+﻿ticket,pass,label,sentence,reason,my_judgement
+T018,first,unsupported,"A toaster is not part of that order, so we sent you the wrong item.",no source given,
+T018,first,unsupported,"That means we will send you the Chef's Knife 20 cm at no charge, and we will arrange for the toaster to be collected at no cost to you.",No source says which item is the correct one to send; the Chef's Knife is not identified as the missing item.,
+T018,recheck,unsupported,Please keep the toaster in its packaging until then.,no source given,
+T049,first,unsupported,Card and PayPal payments are charged in full when you place the order [PAY-3].,PAY-3 gives the timing of the charge but does not say the charge is made in full.,
+T051,first,unsupported,The EU consumer rules also make an exception to the 14-day right of withdrawal for clearly personalised goods [EU-1].,'14' is not in any quote or the order lines,

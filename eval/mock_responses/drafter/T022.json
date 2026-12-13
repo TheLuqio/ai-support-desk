@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (drafter, used when MOCK_AI=true).",
+  "ticket_id": "T022",
+  "model": "mock-drafter",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Your question about gift cards",
+    "body": "Hi,\n\nThank you for thinking of us for your sister's birthday! I'm afraid I can't confirm whether we offer gift cards, as this isn't covered in the information I have. A colleague will get back to you about this shortly.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": "Gift cards are not covered by any policy document. Please answer this question yourself."
+  }
+}

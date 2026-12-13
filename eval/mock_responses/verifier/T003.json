@@ -1,0 +1,241 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": [
+      {
+        "sentence": "Your order was delivered on 2 December 2026 [ORDER], and you can return items for any reason within 30 days of delivery [RET-1], so until 1 January 2027.",
+        "topic": "delivery date",
+        "claim_type": "order_fact",
+        "cited_tags": [
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "ORDER",
+            "text": "delivered_date: 2026-12-02"
+          }
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "from_sentence": "2 December 2026",
+            "from_quote": "2026-12-02",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "Your order was delivered on 2 December 2026 [ORDER], and you can return items for any reason within 30 days of delivery [RET-1], so until 1 January 2027.",
+        "topic": "return window",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-1",
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-1",
+            "text": "You can return items for any reason within 30 days of the delivery date."
+          },
+          {
+            "tag": "ORDER",
+            "text": "return_window_end (computed, delivery date + 30 days): 2027-01-01"
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 30 days",
+            "from_quote": "within 30 days",
+            "same": true
+          },
+          {
+            "name": "start_event",
+            "from_sentence": "of delivery",
+            "from_quote": "of the delivery date",
+            "same": true
+          },
+          {
+            "name": "date",
+            "from_sentence": "1 January 2027",
+            "from_quote": "2027-01-01",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "To start the return, reply to this email with your order number and the item you want to return.",
+        "topic": "how to start a return",
+        "claim_type": "policy_rule",
+        "cited_tags": [],
+        "quotes": [
+          {
+            "tag": "RET-4",
+            "text": "Email support with your order number and the items you want to return."
+          }
+        ],
+        "fields": [
+          {
+            "name": "who_acts",
+            "from_sentence": "reply to this email with your order number and the item",
+            "from_quote": "Email support with your order number and the items",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "Please send the kettle back within 14 days of telling us [RET-4].",
+        "topic": "send-back deadline",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-4"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-4",
+            "text": "Send the items back within 14 days of telling us."
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 14 days",
+            "from_quote": "within 14 days",
+            "same": true
+          },
+          {
+            "name": "start_event",
+            "from_sentence": "of telling us",
+            "from_quote": "of telling us",
+            "same": true
+          },
+          {
+            "name": "who_acts",
+            "from_sentence": "send the kettle back",
+            "from_quote": "Send the items back",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "As the kettle has been used, we may reduce the refund by any loss in value [RET-2].",
+        "topic": "value reduction",
+        "claim_type": "condition",
+        "cited_tags": [
+          "RET-2"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-2",
+            "text": "we may reduce the refund by the loss in value"
+          }
+        ],
+        "fields": [
+          {
+            "name": "outcome",
+            "from_sentence": "reduce the refund by any loss in value",
+            "from_quote": "reduce the refund by the loss in value",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5].",
+        "topic": "return label price",
+        "claim_type": "amount",
+        "cited_tags": [
+          "RET-5"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-5",
+            "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund)"
+          }
+        ],
+        "fields": [
+          {
+            "name": "amount",
+            "from_sentence": "EUR 5.95",
+            "from_quote": "EUR 5.95",
+            "same": true
+          },
+          {
+            "name": "condition",
+            "from_sentence": "deducted from your refund",
+            "from_quote": "deducted from your refund",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "We refund within 14 days after we receive the kettle, to your original payment method, iDEAL [RET-6] [ORDER].",
+        "topic": "refund timing and method",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-6",
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-6",
+            "text": "We refund within 14 days after we receive the returned items, to the original payment method"
+          },
+          {
+            "tag": "ORDER",
+            "text": "payment_method: iDEAL"
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 14 days",
+            "from_quote": "within 14 days",
+            "same": true
+          },
+          {
+            "name": "start_event",
+            "from_sentence": "after we receive the kettle",
+            "from_quote": "after we receive the returned items",
+            "same": true
+          },
+          {
+            "name": "item",
+            "from_sentence": "iDEAL",
+            "from_quote": "iDEAL",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      }
+    ]
+  }
+}

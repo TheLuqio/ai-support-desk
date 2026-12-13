@@ -1,0 +1,20 @@
+{
+  "_label": "Fictional sample data for the Larkspur Home & Kitchen demo shop. Not a real shop or real products.",
+  "products": [
+    {"id": "P01", "name": "Larkspur Electric Kettle 1.7 L", "category": "appliances", "price": 49.95, "electrical": true, "personalised": false, "hygiene_sealed": false, "warranty_years": 3},
+    {"id": "P02", "name": "Larkspur Stand Mixer 5 L", "category": "appliances", "price": 229.00, "electrical": true, "personalised": false, "hygiene_sealed": false, "warranty_years": 3},
+    {"id": "P03", "name": "Hand Blender Set", "category": "appliances", "price": 59.95, "electrical": true, "personalised": false, "hygiene_sealed": false, "warranty_years": 3},
+    {"id": "P04", "name": "Burr Coffee Grinder", "category": "appliances", "price": 89.00, "electrical": true, "personalised": false, "hygiene_sealed": false, "warranty_years": 3},
+    {"id": "P05", "name": "Two-Slice Toaster", "category": "appliances", "price": 44.95, "electrical": true, "personalised": false, "hygiene_sealed": false, "warranty_years": 3},
+    {"id": "P06", "name": "Chef's Knife 20 cm", "category": "knives", "price": 69.00, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P07", "name": "Knife Set, 5 pieces with oak block", "category": "knives", "price": 149.00, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P08", "name": "Engraved Oak Chopping Board", "category": "kitchen", "price": 54.00, "electrical": false, "personalised": true, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P09", "name": "Cast Iron Casserole 24 cm", "category": "cookware", "price": 119.00, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P10", "name": "Non-Stick Frying Pan 28 cm", "category": "cookware", "price": 39.95, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P11", "name": "Stoneware Dinner Plates, set of 4", "category": "tableware", "price": 44.00, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P12", "name": "Linen Tea Towels, set of 3", "category": "textiles", "price": 19.95, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P13", "name": "Memory Foam Pillow", "category": "textiles", "price": 49.00, "electrical": false, "personalised": false, "hygiene_sealed": true, "warranty_years": 2},
+    {"id": "P14", "name": "Wool Throw Blanket", "category": "textiles", "price": 79.00, "electrical": false, "personalised": false, "hygiene_sealed": false, "warranty_years": 2},
+    {"id": "P15", "name": "Monogrammed Coffee Mug", "category": "tableware", "price": 18.50, "electrical": false, "personalised": true, "hygiene_sealed": false, "warranty_years": 2}
+  ]
+}

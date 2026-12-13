@@ -1,0 +1,106 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": [
+      {
+        "sentence": "Unfortunately, personalised items such as engraved chopping boards cannot be returned for a change of mind [RET-3].",
+        "topic": "personalised item returns",
+        "claim_type": "policy_rule",
+        "cited_tags": [
+          "RET-3"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-3",
+            "text": "For a change of mind, the following items cannot be returned:"
+          },
+          {
+            "tag": "RET-3",
+            "text": "Personalised items, such as engraved chopping boards"
+          }
+        ],
+        "fields": [
+          {
+            "name": "item",
+            "from_sentence": "personalised items such as engraved chopping boards",
+            "from_quote": "Personalised items, such as engraved chopping boards",
+            "same": true
+          },
+          {
+            "name": "condition",
+            "from_sentence": "for a change of mind",
+            "from_quote": "For a change of mind",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "This is also an exception to the legal 14-day right of withdrawal [EU-1].",
+        "topic": "withdrawal exception",
+        "claim_type": "policy_rule",
+        "cited_tags": [
+          "EU-1"
+        ],
+        "quotes": [
+          {
+            "tag": "EU-1",
+            "text": "14-day right of withdrawal"
+          },
+          {
+            "tag": "EU-1",
+            "text": "goods made to the consumer's specifications or clearly personalised"
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "14-day",
+            "from_quote": "14-day",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "If the board is faulty or damaged, for example a crack or a defect in the engraving, your rights under the legal guarantee still apply [RET-3] [WAR-1].",
+        "topic": "faulty personalised items",
+        "claim_type": "condition",
+        "cited_tags": [
+          "RET-3",
+          "WAR-1"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-3",
+            "text": "This does not affect your rights if such an item is faulty"
+          },
+          {
+            "tag": "WAR-1",
+            "text": "Every product is covered by the 2-year legal guarantee"
+          }
+        ],
+        "fields": [
+          {
+            "name": "condition",
+            "from_sentence": "If the board is faulty",
+            "from_quote": "if such an item is faulty",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      }
+    ]
+  }
+}

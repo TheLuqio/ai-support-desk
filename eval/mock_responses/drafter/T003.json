@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (drafter, used when MOCK_AI=true).",
+  "ticket_id": "T003",
+  "model": "mock-drafter",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Returning your kettle (order LHK-1001)",
+    "body": "Hi Sanne,\n\nThanks for getting in touch. Yes, you can still return the kettle. Your order was delivered on 2 December 2026 [ORDER], and you can return items for any reason within 30 days of delivery [RET-1], so until 1 January 2027.\n\nTo start the return, reply to this email with your order number and the item you want to return. We will send you return instructions. Please send the kettle back within 14 days of telling us [RET-4]. Please return it complete and in its original packaging. As the kettle has been used, we may reduce the refund by any loss in value [RET-2].\n\nFor a change-of-mind return the return shipping is at your own cost. You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5]. We refund within 14 days after we receive the kettle, to your original payment method, iDEAL [RET-6] [ORDER].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": "Customer says the kettle works fine, so it has been used. Check its condition on arrival before refunding in full [RET-2]."
+  }
+}

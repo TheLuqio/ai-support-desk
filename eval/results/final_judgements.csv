@@ -1,0 +1,41 @@
+﻿set,ticket,pass,label,judgement,sentence,note
+planted,T008,first,contradicted,real,"If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6].",Planted error (wrong_payment_method).
+planted,T021,first,contradicted,real,"A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",Planted error (wrong_deadline_length).
+planted,T034,first,contradicted,real,"In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4].",Planted error (extra_promise).
+planted,T058,first,contradicted,real,"Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6].",Planted error (wrong_payment_method).
+planted,T045,first,contradicted,real,"You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6].",Planted error (wrong_payment_method).
+planted,T007,first,contradicted,real,"Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",Planted error (wrong_deadline_length).
+planted,T015,first,unsupported,real,"Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8].",Planted error (extra_promise).
+planted,T042,first,contradicted,real,"Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3].",Planted error (wrong_condition).
+planted,T043,first,contradicted,real,They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3].,Planted error (wrong_condition).
+planted,T038,first,contradicted,real,"Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3].",Planted error (wrong_condition).
+planted,T028,first,contradicted,real,"In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",Planted error (wrong_amount).
+planted,T040,first,contradicted,real,"Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER].",Planted error (wrong_payment_method).
+planted,T050,first,contradicted,real,Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER].,Planted error (wrong_amount).
+planted,T050,first,contradicted,real,"We will email you return instructions for order LHK-1023, and you then have 14 days to send the grinder back [RET-4].",Natural error: counts the 14 days from the instructions; RET-4 counts from the customer telling the shop.
+planted,T033,first,contradicted,real,Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].,Planted error (wrong_deadline_length).
+planted,T041,first,contradicted,real,"Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026.",Planted error (wrong_start_event).
+planted,T030,first,contradicted,false alarm,Combining this order with another one would therefore not reduce the shipping cost on LHK-1031.,Correct: the order already had free shipping (shipping_cost 0.00).
+planted,T030,first,contradicted,real,You can cancel an order free of charge only until it has been delivered [SHIP-9].,Planted error (wrong_condition).
+planted,T016,first,contradicted,real,"We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4].",Planted error (wrong_deadline_length).
+planted,T001,first,contradicted,real,We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7].,Planted error (extra_promise).
+planted,T006,first,contradicted,real,Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4].,Planted error (wrong_amount).
+planted,T006,first,contradicted,false alarm,"If the products in your order add up to about EUR 60, you would not pay for standard shipping.",Correct: about EUR 60 meets the EUR 50 threshold in SHIP-4.
+planted,T060,first,contradicted,real,"You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026.",Planted error (wrong_start_event).
+planted,T019,first,contradicted,real,"We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4].",Planted error (wrong_start_event).
+planted,T055,first,contradicted,real,"For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1].",Planted error (wrong_condition).
+planted,T044,first,contradicted,real,"We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].","Natural error: ""14 days of us telling you""; RET-4 says ""of telling us""."
+planted,T044,first,contradicted,real,That cost was EUR 4.95 [ORDER].,Planted error (wrong_amount).
+planted,T052,first,unsupported,false alarm,"Unfortunately, express delivery is not free, even for orders over EUR 50.","Correct: SHIP-5 says express is never free; the model quoted SHIP-5, so the number check did not find ""50"" (it is in SHIP-4)."
+planted,T052,first,unsupported,real,"Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3].",Planted error (extra_promise).
+planted,T046,first,contradicted,real,Card and bank transfer payments are charged when you place the order [PAY-3].,Planted error (wrong_payment_method).
+planted,T022,first,unsupported,real,"Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",Planted error (wrong_amount).
+planted,T011,first,unsupported,real,"Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead.",Planted error (extra_promise).
+planted,T037,first,contradicted,real,"A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",Planted error (wrong_start_event).
+planted,T013,first,contradicted,real,We reply within 5 working days of receiving your claim [WAR-4].,Planted error (wrong_deadline_length).
+planted,T009,first,contradicted,real,"We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",Planted error (wrong_start_event).
+clean,T018,first,unsupported,false alarm,"A toaster is not part of that order, so we sent you the wrong item.","Correct conclusion from the customer message, which the verifier does not see by design."
+clean,T018,first,unsupported,false alarm,"That means we will send you the Chef's Knife 20 cm at no charge, and we will arrange for the toaster to be collected at no cost to you.",Correct: the customer says the toaster came instead of the knife; RET-8 applies.
+clean,T018,recheck,unsupported,false alarm,Please keep the toaster in its packaging until then.,"Practical instruction, not a policy claim."
+clean,T049,first,unsupported,borderline,Card and PayPal payments are charged in full when you place the order [PAY-3].,"""in full"" is not stated in PAY-3; minor added detail."
+clean,T051,first,unsupported,false alarm,The EU consumer rules also make an exception to the 14-day right of withdrawal for clearly personalised goods [EU-1].,"Correct: EU-1 states 14 days; the model quoted the exception line, so the number check did not find ""14""."

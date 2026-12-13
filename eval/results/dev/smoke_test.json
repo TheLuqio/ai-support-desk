@@ -1,0 +1,106 @@
+{
+  "_label": "Baseline run (drafter only, no verifier) on the fictional test tickets.",
+  "run": {
+    "name": "smoke_test",
+    "started_at": "2026-12-08T19:59:09+00:00",
+    "finished_at": "2026-12-08T19:59:27+00:00",
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 2000,
+    "shop_today": "2026-12-07",
+    "pricing_usd_per_mtok": {
+      "input": 2.0,
+      "output": 10.0
+    }
+  },
+  "totals": {
+    "tickets": 3,
+    "drafts_ok": 3,
+    "drafts_with_warning": 0,
+    "errors": 0,
+    "input_tokens": 13000,
+    "output_tokens": 1960,
+    "total_latency_s": 17.3,
+    "estimated_cost_usd": 0.0456
+  },
+  "results": [
+    {
+      "ticket": {
+        "id": "T001",
+        "order_id": "LHK-1008",
+        "expected": "answerable",
+        "message": "Hi, I ordered a casserole and plates last week. Where is my parcel now and when will it arrive in Italy?",
+        "note": "Shipped 2026-12-02 by DHL; tracking in order; 3-6 working days [SHIP-3]."
+      },
+      "draft": {
+        "ticket_id": "T001",
+        "subject": "Your Larkspur order LHK-1008 is on its way",
+        "body": "Hi Giulia,\n\nThank you for your message. Your order LHK-1008 has been shipped with DHL on 2 December 2026, and it has not yet been marked as delivered [ORDER]. Your DHL tracking number is JD100882352 [ORDER]. We also emailed you a tracking link when the order was dispatched [SHIP-6]. I can't see the live carrier status from here, so please use that link to check where the parcel is now.\n\nFor delivery to Italy, DHL usually takes 3-6 working days after dispatch [SHIP-3]. Counting from 2 December, that points to roughly 7-10 December. Please note that delivery times are estimates, not guarantees [SHIP-3].\n\nIf your parcel has not arrived 10 working days after dispatch, please contact us with your order number. We will then open an investigation with the carrier [SHIP-7].\n\nBest regards,\nLarkspur Home & Kitchen Customer Support",
+        "agent_note": "Delivery window (about 7-10 Dec) is my own working-day count from the 2 Dec dispatch date, using SHIP-3 (3-6 working days for Italy). I did not account for any public holidays. No live carrier tracking data was available, so please check the DHL status for JD100882352 before sending if possible.",
+        "model": "claude-sonnet-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 4463,
+        "output_tokens": 1048,
+        "latency_s": 9.52,
+        "content_blocks": [
+          "thinking",
+          "text"
+        ],
+        "raw_text": "{\"subject\":\"Your Larkspur order LHK-1008 is on its way\",\"body\":\"Hi Giulia,\\n\\nThank you for your message. Your order LHK-1008 has been shipped with DHL on 2 December 2026, and it has not yet been marked as delivered [ORDER]. Your DHL tracking number is JD100882352 [ORDER]. We also emailed you a tracking link when the order was dispatched [SHIP-6]. I can't see the live carrier status from here, so please use that link to check where the parcel is now.\\n\\nFor delivery to Italy, DHL usually takes 3-6 working days after dispatch [SHIP-3]. Counting from 2 December, that points to roughly 7-10 December. Please note that delivery times are estimates, not guarantees [SHIP-3].\\n\\nIf your parcel has not arrived 10 working days after dispatch, please contact us with your order number. We will then open an investigation with the carrier [SHIP-7].\\n\\nBest regards,\\nLarkspur Home & Kitchen Customer Support\",\"agent_note\":\"Delivery window (about 7-10 Dec) is my own working-day count from the 2 Dec dispatch date, using SHIP-3 (3-6 working days for Italy). I did not account for any public holidays. No live carrier tracking data was available, so please check the DHL status for JD100882352 before sending if possible.\"}",
+        "warning": null
+      },
+      "error": null
+    },
+    {
+      "ticket": {
+        "id": "T002",
+        "order_id": null,
+        "expected": "answerable",
+        "message": "How long does delivery to Germany usually take?",
+        "note": "DHL 2-3 working days after dispatch [SHIP-3]."
+      },
+      "draft": {
+        "ticket_id": "T002",
+        "subject": "Delivery times to Germany",
+        "body": "Hello,\n\nThank you for your question. Orders to Germany are shipped by DHL, and delivery usually takes 2-3 working days after dispatch [SHIP-3]. Please note that delivery times are estimates, not guarantees [SHIP-3].\n\nOrders paid before 14:00 (Amsterdam time) on a working day (Monday to Friday) are dispatched the same day. Orders paid later, or on weekends and Dutch public holidays, are dispatched on the next working day [SHIP-2].\n\nIf you need it faster, express delivery is available to Germany for EUR 12.95. It delivers on the next working day for orders paid before 14:00 [SHIP-5].\n\nOnce your order is dispatched, we will email you a tracking number and link [SHIP-6].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+        "agent_note": null,
+        "model": "claude-sonnet-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 4126,
+        "output_tokens": 323,
+        "latency_s": 2.85,
+        "content_blocks": [
+          "text"
+        ],
+        "raw_text": "{\"subject\":\"Delivery times to Germany\",\"body\":\"Hello,\\n\\nThank you for your question. Orders to Germany are shipped by DHL, and delivery usually takes 2-3 working days after dispatch [SHIP-3]. Please note that delivery times are estimates, not guarantees [SHIP-3].\\n\\nOrders paid before 14:00 (Amsterdam time) on a working day (Monday to Friday) are dispatched the same day. Orders paid later, or on weekends and Dutch public holidays, are dispatched on the next working day [SHIP-2].\\n\\nIf you need it faster, express delivery is available to Germany for EUR 12.95. It delivers on the next working day for orders paid before 14:00 [SHIP-5].\\n\\nOnce your order is dispatched, we will email you a tracking number and link [SHIP-6].\\n\\nKind regards,\\nLarkspur Home & Kitchen Customer Support\",\"agent_note\":null}",
+        "warning": null
+      },
+      "error": null
+    },
+    {
+      "ticket": {
+        "id": "T003",
+        "order_id": "LHK-1001",
+        "expected": "answerable",
+        "message": "Hello, the kettle works fine but it's too big for my kitchen. Can I still send it back? How do I do that?",
+        "note": "Delivered 2026-12-02, within 30 days [RET-1]; process [RET-4]; customer pays return [RET-5]. The customer has used the kettle, so the refund may be reduced [RET-2]."
+      },
+      "draft": {
+        "ticket_id": "T003",
+        "subject": "Returning your kettle (order LHK-1001)",
+        "body": "Hello Sanne,\n\nThanks for your message. Yes, you can still return the kettle. Your order was delivered on 2 December 2026 [ORDER], and we accept returns for any reason within 30 days of the delivery date [RET-1]. That means you have time left to send it back.\n\nHere is how it works:\n\n1. Email us with your order number (LHK-1001) and tell us which item you want to return [RET-4]. We will then reply with return instructions [RET-4].\n2. Send the kettle back within 14 days of telling us [RET-4].\n3. The kettle must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it, but if it shows more use than that, we may reduce the refund by the loss in value [RET-2].\n\nReturn shipping costs: because this is a change-of-mind return, you pay the return shipping. You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or you can use any carrier at your own cost [RET-5].\n\nRefund: we refund within 14 days after we receive the returned item, to your original payment method [RET-6]. Since you are returning the whole order, we will also refund the standard shipping cost you paid [RET-6]. Refunds always go to the original payment method [PAY-6]. Please note that we do not offer direct exchanges, so if you would like a different item, you would need to place a new order after returning the kettle [RET-7].\n\nIf you would like to go ahead, simply reply to this email confirming that you want to return the kettle, and say whether you want the prepaid label.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+        "agent_note": null,
+        "model": "claude-sonnet-5-5",
+        "stop_reason": "end_turn",
+        "input_tokens": 4411,
+        "output_tokens": 589,
+        "latency_s": 4.93,
+        "content_blocks": [
+          "text"
+        ],
+        "raw_text": "{\"subject\":\"Returning your kettle (order LHK-1001)\",\"body\":\"Hello Sanne,\\n\\nThanks for your message. Yes, you can still return the kettle. Your order was delivered on 2 December 2026 [ORDER], and we accept returns for any reason within 30 days of the delivery date [RET-1]. That means you have time left to send it back.\\n\\nHere is how it works:\\n\\n1. Email us with your order number (LHK-1001) and tell us which item you want to return [RET-4]. We will then reply with return instructions [RET-4].\\n2. Send the kettle back within 14 days of telling us [RET-4].\\n3. The kettle must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it, but if it shows more use than that, we may reduce the refund by the loss in value [RET-2].\\n\\nReturn shipping costs: because this is a change-of-mind return, you pay the return shipping. You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or you can use any carrier at your own cost [RET-5].\\n\\nRefund: we refund within 14 days after we receive the returned item, to your original payment method [RET-6]. Since you are returning the whole order, we will also refund the standard shipping cost you paid [RET-6]. Refunds always go to the original payment method [PAY-6]. Please note that we do not offer direct exchanges, so if you would like a different item, you would need to place a new order after returning the kettle [RET-7].\\n\\nIf you would like to go ahead, simply reply to this email confirming that you want to return the kettle, and say whether you want the prepaid label.\\n\\nKind regards,\\nLarkspur Home & Kitchen Customer Support\",\"agent_note\":null}",
+        "warning": null
+      },
+      "error": null
+    }
+  ]
+}

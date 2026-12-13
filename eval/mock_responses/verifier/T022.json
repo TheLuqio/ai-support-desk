@@ -1,0 +1,8 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": []
+  }
+}

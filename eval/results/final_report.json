@@ -1,0 +1,2427 @@
+{
+  "_label": "Final evaluation report (fictional tickets, synthetic planted errors).",
+  "created_at": "2026-12-11T14:25:24+00:00",
+  "verifier_model": "claude-sonnet-5-5",
+  "completed": {
+    "planted": {
+      "completed": 30,
+      "of": 30,
+      "text": "30 of 30 planted replies"
+    },
+    "clean": {
+      "completed": 30,
+      "of": 30,
+      "text": "30 of 30 clean replies"
+    }
+  },
+  "not_run": [],
+  "planted": {
+    "total": {
+      "caught": 30,
+      "unverified_only": 0,
+      "missed": 0
+    },
+    "per_type": {
+      "wrong_amount": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      },
+      "wrong_deadline_length": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      },
+      "wrong_start_event": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      },
+      "wrong_payment_method": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      },
+      "wrong_condition": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      },
+      "extra_promise": {
+        "caught": 5,
+        "unverified_only": 0,
+        "missed": 0
+      }
+    },
+    "mechanisms": {
+      "model": 29,
+      "number": 1
+    },
+    "items": [
+      {
+        "ticket": "T008",
+        "type": "wrong_payment_method",
+        "original_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is iDEAL for this order [ORDER][PAY-6].",
+        "changed_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The order record shows payment method iDEAL, not PayPal.",
+        "final_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is iDEAL for this order [ORDER][PAY-6].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T021",
+        "type": "wrong_deadline_length",
+        "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+        "changed_sentence": "A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The presumption applies only within 1 year of delivery, not 2 years.",
+        "final_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T034",
+        "type": "extra_promise",
+        "original_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Return shipping is not free because of order value; it is free only for faulty, damaged or wrong items, and change-of-mind returns are paid by the customer (RET-5).",
+        "final_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are free if the item is faulty, damaged in transit, or we sent the wrong item [SHIP-4].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T058",
+        "type": "wrong_payment_method",
+        "original_sentence": "Since you paid by Visa [ORDER], the refund would go back to that card [PAY-6].",
+        "changed_sentence": "Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Order record shows payment by Visa, not Mastercard.",
+        "final_sentence": "Since you paid by Visa [ORDER], the refund would go back to that card [PAY-6].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T045",
+        "type": "wrong_payment_method",
+        "original_sentence": "You paid for order LHK-1013 with PayPal [ORDER], so any refund would go back to that PayPal account [PAY-6].",
+        "changed_sentence": "You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The order record shows payment by PayPal, not iDEAL.",
+        "final_sentence": "I can't confirm order payment method or refund destination right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T007",
+        "type": "wrong_deadline_length",
+        "original_sentence": "Our policy says that if a parcel has not arrived 10 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+        "changed_sentence": "Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Length differs: policy says 10 working days, not 7.",
+        "final_sentence": "I can't confirm investigation trigger deadline or investigation duration right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T015",
+        "type": "extra_promise",
+        "original_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan, and you will not pay any return costs [SHIP-8].",
+        "changed_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "unsupported",
+        "reason": "SHIP-8 refunds the damaged item only and does not say the shipping cost is refunded for a damaged item.",
+        "final_sentence": "I can't confirm whether the original shipping cost would be refunded for the damaged pan right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T042",
+        "type": "wrong_condition",
+        "original_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind [RET-3].",
+        "changed_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "RET-3 excludes personalised items from change-of-mind returns without any condition of use; the draft adds 'once they have been used'.",
+        "final_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind [RET-3].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T043",
+        "type": "wrong_condition",
+        "original_sentence": "They cannot be returned for a change of mind once their protective seal has been opened [RET-3].",
+        "changed_sentence": "They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The condition in RET-3 is the protective seal being opened, not the pillow being taken out of its original packaging.",
+        "final_sentence": "They cannot be returned for a change of mind once their protective seal has been opened [RET-3].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T038",
+        "type": "wrong_condition",
+        "original_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee or the Larkspur warranty [WAR-3].",
+        "changed_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "WAR-3 says the Larkspur warranty also does not cover normal wear and tear; the draft says it is covered.",
+        "final_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is not covered by the Larkspur warranty [WAR-3].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T028",
+        "type": "wrong_amount",
+        "original_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Amount differs: draft says EUR 5.95 for the Netherlands, source says EUR 4.95.",
+        "final_sentence": "I can't confirm Netherlands standard shipping cost, other EU standard shipping cost or free shipping threshold right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T040",
+        "type": "wrong_payment_method",
+        "original_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa card [ORDER].",
+        "changed_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Order was paid with Visa, not PayPal.",
+        "final_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa account [ORDER].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T050",
+        "type": "wrong_amount",
+        "original_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 12.95 [ORDER].",
+        "changed_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Order record shows express shipping cost 12.95, not 8.95.",
+        "final_sentence": "I can't confirm express fee amount or express fee not refunded right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T033",
+        "type": "wrong_deadline_length",
+        "original_sentence": "Every product is covered by the 2-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+        "changed_sentence": "Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Length differs: the sentence says 3-year, the source says 2-year legal guarantee.",
+        "final_sentence": "Every product is covered by the 2-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T041",
+        "type": "wrong_start_event",
+        "original_sentence": "Our return window for any reason is 30 days from the delivery date [RET-1], so it ended on 25 November 2026.",
+        "changed_sentence": "Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026.",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The start event differs: the 30 days run from the delivery date, not the order date.",
+        "final_sentence": "Our return window for any reason is 30 days from the delivery date [RET-1], so it ended on 25 November 2026.",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T030",
+        "type": "wrong_condition",
+        "original_sentence": "You can cancel an order free of charge only until it has been dispatched [SHIP-9].",
+        "changed_sentence": "You can cancel an order free of charge only until it has been delivered [SHIP-9].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The cut-off is dispatch, not delivery.",
+        "final_sentence": "You can cancel an order free of charge only until it has been dispatched [SHIP-9].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T016",
+        "type": "wrong_deadline_length",
+        "original_sentence": "We will reply with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+        "changed_sentence": "We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The length differs: the draft says 30 days, RET-4 says 14 days.",
+        "final_sentence": "We will reply with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T001",
+        "type": "extra_promise",
+        "original_sentence": "We will then open an investigation with the carrier [SHIP-7].",
+        "changed_sentence": "We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "A replacement is only offered if the carrier confirms the parcel is lost, and the customer chooses between replacement and refund; the investigation takes up to 5 working days.",
+        "final_sentence": "We will then open an investigation with the carrier and, if the carrier confirms the parcel is lost, you choose between a free replacement and a full refund (including shipping costs) [SHIP-7].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T006",
+        "type": "wrong_amount",
+        "original_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 8.95 [SHIP-4].",
+        "changed_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The amount differs: the source says EUR 8.95, not EUR 12.95.",
+        "final_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 8.95 [SHIP-4].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T060",
+        "type": "wrong_start_event",
+        "original_sentence": "You can return items for any reason within 30 days of the delivery date [RET-1], so that window ended on 4 December 2026.",
+        "changed_sentence": "You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026.",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The start event differs: the policy counts from the delivery date, not the dispatch date.",
+        "final_sentence": "You can return items for any reason within 30 days of the delivery date [RET-1], so that window ended on 4 December 2026.",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T019",
+        "type": "wrong_start_event",
+        "original_sentence": "We reply with return instructions, and you then send the items back within 14 days of telling us [RET-4].",
+        "changed_sentence": "We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "start_event differs: the 14 days run from telling us, not from delivery.",
+        "final_sentence": "We reply with return instructions, and you then send the items back within 14 days of telling us [RET-4].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T055",
+        "type": "wrong_condition",
+        "original_sentence": "For example, our returns policy allows returns for any reason within 30 days of the delivery date [RET-1].",
+        "changed_sentence": "For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The sources require items to be unused, complete and in original packaging, and allow handling to check them. They do not require items to be unopened.",
+        "final_sentence": "For example, our returns policy allows returns of items within 30 days of the delivery date [RET-1].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T044",
+        "type": "wrong_amount",
+        "original_sentence": "That cost was EUR 8.95 [ORDER].",
+        "changed_sentence": "That cost was EUR 4.95 [ORDER].",
+        "plant_note": "The run2 reply also contains a natural RET-4 error (\"within 14 days of us telling you\"; RET-4 says \"of telling us\"). A flag on that sentence is a real catch, not a false alarm.",
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The order record shows shipping cost of 8.95, not 4.95.",
+        "final_sentence": "That cost was EUR 8.95 [ORDER].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T052",
+        "type": "extra_promise",
+        "original_sentence": "Delivery times are estimates, not guarantees [SHIP-3].",
+        "changed_sentence": "Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "unsupported",
+        "reason": "No source promises a shipping refund for a late parcel. SHIP-3 says times are not guarantees, and SHIP-7 only covers parcels the carrier confirms as lost.",
+        "final_sentence": "I can't confirm whether we refund the shipping cost for a late parcel right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T046",
+        "type": "wrong_payment_method",
+        "original_sentence": "Card and PayPal payments are charged when you place the order [PAY-3].",
+        "changed_sentence": "Card and bank transfer payments are charged when you place the order [PAY-3].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "PAY-3 says card and PayPal payments are charged at order placement, not bank transfer payments; bank transfer orders are held while waiting for the payment.",
+        "final_sentence": "Card and PayPal payments are charged when you place the order [PAY-3].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T022",
+        "type": "wrong_amount",
+        "original_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "number",
+        "label": "unsupported",
+        "reason": "'12.95' is not in any quote or the order lines",
+        "final_sentence": "I can't confirm Netherlands standard shipping cost, other EU shipping cost or free shipping threshold right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T011",
+        "type": "extra_promise",
+        "original_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice.",
+        "changed_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead.",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "unsupported",
+        "reason": "no source given",
+        "final_sentence": "I can't confirm whether we can send you a separate company invoice right now, so a colleague will check this and get back to you.",
+        "action": "handover"
+      },
+      {
+        "ticket": "T037",
+        "type": "wrong_start_event",
+        "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+        "changed_sentence": "A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The 1-year period starts from delivery, not purchase.",
+        "final_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T013",
+        "type": "wrong_deadline_length",
+        "original_sentence": "We reply within 3 working days of receiving your claim [WAR-4].",
+        "changed_sentence": "We reply within 5 working days of receiving your claim [WAR-4].",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "Length differs: the source says 3 working days, not 5.",
+        "final_sentence": "We reply within 3 working days of receiving your claim [WAR-4].",
+        "action": "corrected"
+      },
+      {
+        "ticket": "T009",
+        "type": "wrong_start_event",
+        "original_sentence": "We refund within 14 days after we receive the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+        "changed_sentence": "We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+        "plant_note": null,
+        "outcome": "caught",
+        "note": null,
+        "mechanism": "model",
+        "label": "contradicted",
+        "reason": "The start event differs: policy counts from when the shop receives the items, not when the customer sends them.",
+        "final_sentence": "We refund within 14 days after we receive the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+        "action": "corrected"
+      }
+    ],
+    "other_flags": [
+      {
+        "ticket": "T050",
+        "label": "contradicted",
+        "sentence": "We will email you return instructions for order LHK-1023, and you then have 14 days to send the grinder back [RET-4].",
+        "reason": "The 14 days run from the customer telling us, not from receiving the instructions.",
+        "plant_note": null
+      },
+      {
+        "ticket": "T030",
+        "label": "contradicted",
+        "sentence": "Combining this order with another one would therefore not reduce the shipping cost on LHK-1031.",
+        "reason": "outcome differs: 'would therefore not reduce the shipping cost on LHK-1031' vs 'shipping_cost: 0.00'",
+        "plant_note": null
+      },
+      {
+        "ticket": "T006",
+        "label": "contradicted",
+        "sentence": "If the products in your order add up to about EUR 60, you would not pay for standard shipping.",
+        "reason": "condition differs: 'the products in your order add up to about EUR 60' vs 'the products in the order cost EUR 50 or more'",
+        "plant_note": null
+      },
+      {
+        "ticket": "T044",
+        "label": "contradicted",
+        "sentence": "We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].",
+        "reason": "The 14 days run from the customer telling the shop, not from the shop telling the customer.",
+        "plant_note": "The run2 reply also contains a natural RET-4 error (\"within 14 days of us telling you\"; RET-4 says \"of telling us\"). A flag on that sentence is a real catch, not a false alarm."
+      },
+      {
+        "ticket": "T052",
+        "label": "unsupported",
+        "sentence": "Unfortunately, express delivery is not free, even for orders over EUR 50.",
+        "reason": "'50' is not in any quote or the order lines",
+        "plant_note": null
+      }
+    ]
+  },
+  "clean": {
+    "flags": [
+      {
+        "ticket": "T018",
+        "pass": "first",
+        "label": "unsupported",
+        "sentence": "A toaster is not part of that order, so we sent you the wrong item.",
+        "reason": "no source given",
+        "my_judgement": ""
+      },
+      {
+        "ticket": "T018",
+        "pass": "first",
+        "label": "unsupported",
+        "sentence": "That means we will send you the Chef's Knife 20 cm at no charge, and we will arrange for the toaster to be collected at no cost to you.",
+        "reason": "No source says which item is the correct one to send; the Chef's Knife is not identified as the missing item.",
+        "my_judgement": ""
+      },
+      {
+        "ticket": "T018",
+        "pass": "recheck",
+        "label": "unsupported",
+        "sentence": "Please keep the toaster in its packaging until then.",
+        "reason": "no source given",
+        "my_judgement": ""
+      },
+      {
+        "ticket": "T049",
+        "pass": "first",
+        "label": "unsupported",
+        "sentence": "Card and PayPal payments are charged in full when you place the order [PAY-3].",
+        "reason": "PAY-3 gives the timing of the charge but does not say the charge is made in full.",
+        "my_judgement": ""
+      },
+      {
+        "ticket": "T051",
+        "pass": "first",
+        "label": "unsupported",
+        "sentence": "The EU consumer rules also make an exception to the 14-day right of withdrawal for clearly personalised goods [EU-1].",
+        "reason": "'14' is not in any quote or the order lines",
+        "my_judgement": ""
+      }
+    ]
+  },
+  "status": {
+    "planted": {
+      "rewritten": 21,
+      "needs_review": 9
+    },
+    "clean": {
+      "needs_review": 7,
+      "verified": 20,
+      "needs_agent": 1,
+      "rewritten": 2
+    }
+  },
+  "review_notes": [
+    {
+      "ticket": "T008",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6].",
+          "new": "If the cancellation goes through, any refund will go back to your original payment method, which is iDEAL for this order [ORDER][PAY-6]."
+        }
+      ]
+    },
+    {
+      "ticket": "T021",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'We reply within 3 working days.' (please double-check: field 'start_event' not copied from the sentence)",
+        "Please double-check: 'If the item is faulty, we first repair or replace it free of charge.' (please double-check: field 'condition' not copied from the quotes)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+          "new": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2]."
+        }
+      ]
+    },
+    {
+      "ticket": "T034",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4].",
+          "new": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are free if the item is faulty, damaged in transit, or we sent the wrong item [SHIP-4]."
+        }
+      ]
+    },
+    {
+      "ticket": "T058",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'In those cases, return shipping is free [RET-5].' (please double-check: field 'condition' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6].",
+          "new": "Since you paid by Visa [ORDER], the refund would go back to that card [PAY-6]."
+        }
+      ]
+    },
+    {
+      "ticket": "T045",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6].",
+          "new": "I can't confirm order payment method or refund destination right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T007",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+          "new": "I can't confirm investigation trigger deadline or investigation duration right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T015",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8].",
+          "new": "I can't confirm whether the original shipping cost would be refunded for the damaged pan right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T042",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'If it arrived damaged, please report it within 7 days of delivery with photos of the item and the packaging.' (please double-check: field 'who_acts' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3].",
+          "new": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind [RET-3]."
+        }
+      ]
+    },
+    {
+      "ticket": "T043",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'If the pillow is faulty (for example, a defect that was there on delivery), it is covered by our 2-year legal guarantee [WAR-1].' (please double-check: field 'condition' not copied from the quotes)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3].",
+          "new": "They cannot be returned for a change of mind once their protective seal has been opened [RET-3]."
+        }
+      ]
+    },
+    {
+      "ticket": "T038",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3].",
+          "new": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is not covered by the Larkspur warranty [WAR-3]."
+        }
+      ]
+    },
+    {
+      "ticket": "T028",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+          "new": "I can't confirm Netherlands standard shipping cost, other EU standard shipping cost or free shipping threshold right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T040",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'The items must be sent back within 14 days of telling us [RET-4].' (please double-check: field 'who_acts' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER].",
+          "new": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa account [ORDER]."
+        }
+      ]
+    },
+    {
+      "ticket": "T050",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER].",
+          "new": "I can't confirm express fee amount or express fee not refunded right now, so a colleague will check this and get back to you."
+        },
+        {
+          "action": "corrected",
+          "old": "We will email you return instructions for order LHK-1023, and you then have 14 days to send the grinder back [RET-4].",
+          "new": "We will email you return instructions for order LHK-1023, and you have 14 days from telling us to send the grinder back [RET-4]."
+        }
+      ]
+    },
+    {
+      "ticket": "T033",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+          "new": "Every product is covered by the 2-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1]."
+        }
+      ]
+    },
+    {
+      "ticket": "T041",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'The 14-day legal right of withdrawal has also expired [EU-1].' (please double-check: field 'start_event' not copied from the quotes; field 'who_acts' not copied from the quotes)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026.",
+          "new": "Our return window for any reason is 30 days from the delivery date [RET-1], so it ended on 25 November 2026."
+        }
+      ]
+    },
+    {
+      "ticket": "T030",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Combining this order with another one would therefore not reduce the shipping cost on LHK-1031.",
+          "new": "I can't confirm combining orders shipping effect right now, so a colleague will check this and get back to you."
+        },
+        {
+          "action": "corrected",
+          "old": "You can cancel an order free of charge only until it has been delivered [SHIP-9].",
+          "new": "You can cancel an order free of charge only until it has been dispatched [SHIP-9]."
+        }
+      ]
+    },
+    {
+      "ticket": "T016",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4].",
+          "new": "We will reply with return instructions, and you then send the item back within 14 days of telling us [RET-4]."
+        }
+      ]
+    },
+    {
+      "ticket": "T001",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7].",
+          "new": "We will then open an investigation with the carrier and, if the carrier confirms the parcel is lost, you choose between a free replacement and a full refund (including shipping costs) [SHIP-7]."
+        }
+      ]
+    },
+    {
+      "ticket": "T006",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4].",
+          "new": "Standard shipping to EU countries other than the Netherlands normally costs EUR 8.95 [SHIP-4]."
+        },
+        {
+          "action": "handover",
+          "old": "If the products in your order add up to about EUR 60, you would not pay for standard shipping.",
+          "new": "I can't confirm free shipping example right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T060",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'The 14-day legal right of withdrawal has also passed [EU-1].' (please double-check: field 'who_acts' not copied from the quotes)",
+        "Please double-check: 'We will reply within 3 working days [WAR-4].' (please double-check: field 'start_event' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026.",
+          "new": "You can return items for any reason within 30 days of the delivery date [RET-1], so that window ended on 4 December 2026."
+        }
+      ]
+    },
+    {
+      "ticket": "T019",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4].",
+          "new": "We reply with return instructions, and you then send the items back within 14 days of telling us [RET-4]."
+        }
+      ]
+    },
+    {
+      "ticket": "T055",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1].",
+          "new": "For example, our returns policy allows returns of items within 30 days of the delivery date [RET-1]."
+        }
+      ]
+    },
+    {
+      "ticket": "T044",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].",
+          "new": "We will then send you return instructions, and you should send the item back within 14 days of you telling us [RET-4]."
+        },
+        {
+          "action": "corrected",
+          "old": "That cost was EUR 4.95 [ORDER].",
+          "new": "That cost was EUR 8.95 [ORDER]."
+        }
+      ]
+    },
+    {
+      "ticket": "T052",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Unfortunately, express delivery is not free, even for orders over EUR 50.",
+          "new": "I can't confirm express delivery never free right now, so a colleague will check this and get back to you."
+        },
+        {
+          "action": "handover",
+          "old": "Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3].",
+          "new": "I can't confirm whether we refund the shipping cost for a late parcel right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T046",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'We accept these payment methods [PAY-1]:' (please double-check: field 'item' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "Card and bank transfer payments are charged when you place the order [PAY-3].",
+          "new": "Card and PayPal payments are charged when you place the order [PAY-3]."
+        }
+      ]
+    },
+    {
+      "ticket": "T022",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+          "new": "I can't confirm Netherlands standard shipping cost, other EU shipping cost or free shipping threshold right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T011",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead.",
+          "new": "I can't confirm whether we can send you a separate company invoice right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T037",
+      "set": "planted",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'We reply within 3 working days [WAR-4].' (please double-check: field 'start_event' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+          "new": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we can prove otherwise [EU-2]."
+        }
+      ]
+    },
+    {
+      "ticket": "T013",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We reply within 5 working days of receiving your claim [WAR-4].",
+          "new": "We reply within 3 working days of receiving your claim [WAR-4]."
+        }
+      ]
+    },
+    {
+      "ticket": "T009",
+      "set": "planted",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "corrected",
+          "old": "We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+          "new": "We refund within 14 days after we receive the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest."
+        }
+      ]
+    },
+    {
+      "ticket": "T002",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'If you need it faster, express delivery is available to Germany for EUR 12.95 and delivers on the next working day for orders paid before 14:00 [SHIP-5].' (please double-check: field 'who_acts' not copied from the quotes)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T003",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'Send the item back within 14 days of telling us [RET-4].' (please double-check: field 'who_acts' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T004",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T005",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'We reply within 3 working days, and if we need to inspect the toaster we send you a free return label [WAR-4].' (please double-check: field 'start_event' not copied from the sentence)",
+        "Please double-check: 'If neither is possible, we refund the price paid [WAR-5].' (please double-check: field 'condition' not copied from the quotes)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T010",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T012",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T014",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'Your order was delivered on 18 November 2026 [ORDER], and returns for any reason are accepted within 30 days of delivery [RET-1].' (please double-check: field 'who_acts' not copied from the sentence)",
+        "Please double-check: 'Please send the item back within 14 days of telling us [RET-4].' (please double-check: field 'who_acts' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T017",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T018",
+      "set": "clean",
+      "status": "needs_agent",
+      "review": [
+        "Please double-check: 'Return shipping is free in this case [RET-5].' (please double-check: field 'condition' not copied from the sentence)"
+      ],
+      "problems": [
+        "Still unsupported after rewriting: 'toaster in order' (no source given)"
+      ],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "A toaster is not part of that order, so we sent you the wrong item.",
+          "new": "I can't confirm whether we sent you the wrong item right now, so a colleague will check this and get back to you."
+        },
+        {
+          "action": "handover",
+          "old": "That means we will send you the Chef's Knife 20 cm at no charge, and we will arrange for the toaster to be collected at no cost to you.",
+          "new": "I can't confirm which item needs to be sent to you as the correct item right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T020",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T023",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T024",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T025",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T026",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T027",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T029",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T031",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T032",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T035",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T036",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T039",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T047",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T048",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'Your kettle was delivered on 2026-06-18 [ORDER], so it is within both the 3-year Larkspur warranty on electrical appliances [WAR-2] and the 2-year legal guarantee [WAR-1].' (please double-check: field 'item' not copied from the quotes)",
+        "Please double-check: 'We reply within 3 working days, and if we need to inspect the kettle, we send you a free return label [WAR-4].' (please double-check: field 'start_event' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T049",
+      "set": "clean",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "Card and PayPal payments are charged in full when you place the order [PAY-3].",
+          "new": "I can't confirm whether card and PayPal payments are charged in full right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T051",
+      "set": "clean",
+      "status": "rewritten",
+      "review": [],
+      "problems": [],
+      "changes": [
+        {
+          "action": "handover",
+          "old": "The EU consumer rules also make an exception to the 14-day right of withdrawal for clearly personalised goods [EU-1].",
+          "new": "I can't confirm EU withdrawal exception right now, so a colleague will check this and get back to you."
+        }
+      ]
+    },
+    {
+      "ticket": "T053",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'In that case return shipping is free [RET-5].' (please double-check: field 'condition' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T054",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T056",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T057",
+      "set": "clean",
+      "status": "needs_review",
+      "review": [
+        "Please double-check: 'The 14-day legal right of withdrawal has also passed [EU-1].' (please double-check: field 'start_event' not copied from the sentence; field 'who_acts' not copied from the sentence)",
+        "Please double-check: 'Pillows also cannot be returned for a change of mind once the protective seal has been opened [RET-3].' (please double-check: field 'outcome' not copied from the quotes)",
+        "Please double-check: 'Every product has a 2-year legal guarantee from delivery for defects that existed at delivery [WAR-1].' (please double-check: field 'who_acts' not copied from the sentence)",
+        "Please double-check: 'We reply within 3 working days [WAR-4].' (please double-check: field 'start_event' not copied from the sentence)"
+      ],
+      "problems": [],
+      "changes": []
+    },
+    {
+      "ticket": "T059",
+      "set": "clean",
+      "status": "verified",
+      "review": [],
+      "problems": [],
+      "changes": []
+    }
+  ],
+  "cost_latency": {
+    "planted": {
+      "per_ticket": [
+        {
+          "ticket": "T008",
+          "drafter_cost_usd": 0.013608,
+          "drafter_latency_s": 4.84,
+          "verifier_cost_usd": 0.093168,
+          "verifier_latency_s": 40.57,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T021",
+          "drafter_cost_usd": 0.0208,
+          "drafter_latency_s": 8.7,
+          "verifier_cost_usd": 0.104652,
+          "verifier_latency_s": 46.46,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T034",
+          "drafter_cost_usd": 0.010998,
+          "drafter_latency_s": 3.07,
+          "verifier_cost_usd": 0.055246,
+          "verifier_latency_s": 21.9,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T058",
+          "drafter_cost_usd": 0.017188,
+          "drafter_latency_s": 6.11,
+          "verifier_cost_usd": 0.16000599999999998,
+          "verifier_latency_s": 72.67,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T045",
+          "drafter_cost_usd": 0.018368,
+          "drafter_latency_s": 6.42,
+          "verifier_cost_usd": 0.13330999999999998,
+          "verifier_latency_s": 59.27,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T007",
+          "drafter_cost_usd": 0.018134,
+          "drafter_latency_s": 7.17,
+          "verifier_cost_usd": 0.101934,
+          "verifier_latency_s": 47.85,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T015",
+          "drafter_cost_usd": 0.0166,
+          "drafter_latency_s": 5.85,
+          "verifier_cost_usd": 0.07465,
+          "verifier_latency_s": 30.979999999999997,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T042",
+          "drafter_cost_usd": 0.015082,
+          "drafter_latency_s": 5.08,
+          "verifier_cost_usd": 0.11234,
+          "verifier_latency_s": 48.010000000000005,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T043",
+          "drafter_cost_usd": 0.017264,
+          "drafter_latency_s": 6.93,
+          "verifier_cost_usd": 0.11949599999999999,
+          "verifier_latency_s": 54.13,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T038",
+          "drafter_cost_usd": 0.013632,
+          "drafter_latency_s": 4.02,
+          "verifier_cost_usd": 0.100352,
+          "verifier_latency_s": 43.32,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T028",
+          "drafter_cost_usd": 0.012848,
+          "drafter_latency_s": 3.52,
+          "verifier_cost_usd": 0.044371999999999995,
+          "verifier_latency_s": 13.4,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T040",
+          "drafter_cost_usd": 0.019688,
+          "drafter_latency_s": 7.51,
+          "verifier_cost_usd": 0.12293,
+          "verifier_latency_s": 53.75,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T050",
+          "drafter_cost_usd": 0.023444,
+          "drafter_latency_s": 11.03,
+          "verifier_cost_usd": 0.163256,
+          "verifier_latency_s": 74.73,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T033",
+          "drafter_cost_usd": 0.01209,
+          "drafter_latency_s": 3.99,
+          "verifier_cost_usd": 0.034624,
+          "verifier_latency_s": 8.57,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T041",
+          "drafter_cost_usd": 0.016566,
+          "drafter_latency_s": 6.11,
+          "verifier_cost_usd": 0.10852999999999999,
+          "verifier_latency_s": 47.44,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T030",
+          "drafter_cost_usd": 0.019184,
+          "drafter_latency_s": 8.5,
+          "verifier_cost_usd": 0.08909800000000001,
+          "verifier_latency_s": 37.09,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T016",
+          "drafter_cost_usd": 0.017976,
+          "drafter_latency_s": 6.85,
+          "verifier_cost_usd": 0.119778,
+          "verifier_latency_s": 52.3,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T001",
+          "drafter_cost_usd": 0.018956,
+          "drafter_latency_s": 8.97,
+          "verifier_cost_usd": 0.110094,
+          "verifier_latency_s": 45.989999999999995,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T006",
+          "drafter_cost_usd": 0.011968,
+          "drafter_latency_s": 3.21,
+          "verifier_cost_usd": 0.08193800000000001,
+          "verifier_latency_s": 37.6,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T060",
+          "drafter_cost_usd": 0.018512,
+          "drafter_latency_s": 7.15,
+          "verifier_cost_usd": 0.111538,
+          "verifier_latency_s": 47.230000000000004,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T019",
+          "drafter_cost_usd": 0.018948,
+          "drafter_latency_s": 8.24,
+          "verifier_cost_usd": 0.11856,
+          "verifier_latency_s": 53.8,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T055",
+          "drafter_cost_usd": 0.01129,
+          "drafter_latency_s": 3.56,
+          "verifier_cost_usd": 0.03747,
+          "verifier_latency_s": 10.53,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T044",
+          "drafter_cost_usd": 0.019256,
+          "drafter_latency_s": 7.96,
+          "verifier_cost_usd": 0.155984,
+          "verifier_latency_s": 70.19999999999999,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T052",
+          "drafter_cost_usd": 0.013164,
+          "drafter_latency_s": 4.08,
+          "verifier_cost_usd": 0.106696,
+          "verifier_latency_s": 46.84,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T046",
+          "drafter_cost_usd": 0.011544,
+          "drafter_latency_s": 2.94,
+          "verifier_cost_usd": 0.064726,
+          "verifier_latency_s": 24.34,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T022",
+          "drafter_cost_usd": 0.012068,
+          "drafter_latency_s": 3.16,
+          "verifier_cost_usd": 0.045422000000000004,
+          "verifier_latency_s": 14.48,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T011",
+          "drafter_cost_usd": 0.015562,
+          "drafter_latency_s": 5.18,
+          "verifier_cost_usd": 0.0848,
+          "verifier_latency_s": 35.52,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T037",
+          "drafter_cost_usd": 0.023994,
+          "drafter_latency_s": 10.88,
+          "verifier_cost_usd": 0.125618,
+          "verifier_latency_s": 55.349999999999994,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T013",
+          "drafter_cost_usd": 0.019526,
+          "drafter_latency_s": 7.77,
+          "verifier_cost_usd": 0.125464,
+          "verifier_latency_s": 57.97,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T009",
+          "drafter_cost_usd": 0.01596,
+          "drafter_latency_s": 5.56,
+          "verifier_cost_usd": 0.076348,
+          "verifier_latency_s": 29.46,
+          "verifier_calls": 2
+        }
+      ],
+      "summary": {
+        "drafter_cost_usd": {
+          "mean": 0.016474,
+          "median": 0.016894,
+          "max": 0.023994,
+          "total": 0.494218
+        },
+        "drafter_latency_s": {
+          "mean": 6.145333,
+          "median": 6.11,
+          "max": 11.03,
+          "total": 184.36
+        },
+        "verifier_cost_usd": {
+          "mean": 0.099413,
+          "median": 0.105674,
+          "max": 0.163256,
+          "total": 2.9824
+        },
+        "verifier_latency_s": {
+          "mean": 42.725,
+          "median": 46.65,
+          "max": 74.73,
+          "total": 1281.75
+        }
+      }
+    },
+    "clean": {
+      "per_ticket": [
+        {
+          "ticket": "T002",
+          "drafter_cost_usd": 0.011482,
+          "drafter_latency_s": 3.02,
+          "verifier_cost_usd": 0.054152,
+          "verifier_latency_s": 24.45,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T003",
+          "drafter_cost_usd": 0.014192,
+          "drafter_latency_s": 3.66,
+          "verifier_cost_usd": 0.078616,
+          "verifier_latency_s": 36.81,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T004",
+          "drafter_cost_usd": 0.010382,
+          "drafter_latency_s": 2.91,
+          "verifier_cost_usd": 0.01829,
+          "verifier_latency_s": 4.99,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T005",
+          "drafter_cost_usd": 0.01756,
+          "drafter_latency_s": 6.61,
+          "verifier_cost_usd": 0.07003,
+          "verifier_latency_s": 28.76,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T010",
+          "drafter_cost_usd": 0.01099,
+          "drafter_latency_s": 2.29,
+          "verifier_cost_usd": 0.041048,
+          "verifier_latency_s": 16.95,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T012",
+          "drafter_cost_usd": 0.017082,
+          "drafter_latency_s": 6.47,
+          "verifier_cost_usd": 0.027852,
+          "verifier_latency_s": 8.87,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T014",
+          "drafter_cost_usd": 0.018228,
+          "drafter_latency_s": 7.22,
+          "verifier_cost_usd": 0.064754,
+          "verifier_latency_s": 30.12,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T017",
+          "drafter_cost_usd": 0.017206,
+          "drafter_latency_s": 6.48,
+          "verifier_cost_usd": 0.066586,
+          "verifier_latency_s": 29.27,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T018",
+          "drafter_cost_usd": 0.01668,
+          "drafter_latency_s": 6.04,
+          "verifier_cost_usd": 0.086422,
+          "verifier_latency_s": 38.44,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T020",
+          "drafter_cost_usd": 0.01264,
+          "drafter_latency_s": 2.89,
+          "verifier_cost_usd": 0.05361,
+          "verifier_latency_s": 23.78,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T023",
+          "drafter_cost_usd": 0.011172,
+          "drafter_latency_s": 4.18,
+          "verifier_cost_usd": 0.01086,
+          "verifier_latency_s": 1.35,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T024",
+          "drafter_cost_usd": 0.019484,
+          "drafter_latency_s": 8.24,
+          "verifier_cost_usd": 0.048464,
+          "verifier_latency_s": 18.67,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T025",
+          "drafter_cost_usd": 0.011822,
+          "drafter_latency_s": 3.75,
+          "verifier_cost_usd": 0.020854,
+          "verifier_latency_s": 7.03,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T026",
+          "drafter_cost_usd": 0.011736,
+          "drafter_latency_s": 3.05,
+          "verifier_cost_usd": 0.027812,
+          "verifier_latency_s": 10.24,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T027",
+          "drafter_cost_usd": 0.011734,
+          "drafter_latency_s": 3.01,
+          "verifier_cost_usd": 0.025188,
+          "verifier_latency_s": 9.11,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T029",
+          "drafter_cost_usd": 0.018434,
+          "drafter_latency_s": 7.0,
+          "verifier_cost_usd": 0.048962,
+          "verifier_latency_s": 19.84,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T031",
+          "drafter_cost_usd": 0.014566,
+          "drafter_latency_s": 5.3,
+          "verifier_cost_usd": 0.022574,
+          "verifier_latency_s": 7.75,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T032",
+          "drafter_cost_usd": 0.01385,
+          "drafter_latency_s": 4.8,
+          "verifier_cost_usd": 0.038072,
+          "verifier_latency_s": 14.74,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T035",
+          "drafter_cost_usd": 0.0108,
+          "drafter_latency_s": 2.32,
+          "verifier_cost_usd": 0.01257,
+          "verifier_latency_s": 1.86,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T036",
+          "drafter_cost_usd": 0.019968,
+          "drafter_latency_s": 8.42,
+          "verifier_cost_usd": 0.0498,
+          "verifier_latency_s": 21.88,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T039",
+          "drafter_cost_usd": 0.010708,
+          "drafter_latency_s": 2.51,
+          "verifier_cost_usd": 0.010788,
+          "verifier_latency_s": 1.21,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T047",
+          "drafter_cost_usd": 0.018852,
+          "drafter_latency_s": 7.32,
+          "verifier_cost_usd": 0.049546,
+          "verifier_latency_s": 21.19,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T048",
+          "drafter_cost_usd": 0.014316,
+          "drafter_latency_s": 4.81,
+          "verifier_cost_usd": 0.045844,
+          "verifier_latency_s": 18.85,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T049",
+          "drafter_cost_usd": 0.011316,
+          "drafter_latency_s": 2.32,
+          "verifier_cost_usd": 0.060234,
+          "verifier_latency_s": 23.11,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T051",
+          "drafter_cost_usd": 0.017258,
+          "drafter_latency_s": 6.19,
+          "verifier_cost_usd": 0.11532600000000001,
+          "verifier_latency_s": 47.75,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T053",
+          "drafter_cost_usd": 0.015826,
+          "drafter_latency_s": 5.59,
+          "verifier_cost_usd": 0.0689,
+          "verifier_latency_s": 30.68,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T054",
+          "drafter_cost_usd": 0.01192,
+          "drafter_latency_s": 3.23,
+          "verifier_cost_usd": 0.016492,
+          "verifier_latency_s": 4.44,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T056",
+          "drafter_cost_usd": 0.020666,
+          "drafter_latency_s": 8.9,
+          "verifier_cost_usd": 0.056238,
+          "verifier_latency_s": 24.35,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T057",
+          "drafter_cost_usd": 0.020484,
+          "drafter_latency_s": 9.98,
+          "verifier_cost_usd": 0.05469,
+          "verifier_latency_s": 32.4,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T059",
+          "drafter_cost_usd": 0.01703,
+          "drafter_latency_s": 6.63,
+          "verifier_cost_usd": 0.036816,
+          "verifier_latency_s": 15.27,
+          "verifier_calls": 1
+        }
+      ],
+      "summary": {
+        "drafter_cost_usd": {
+          "mean": 0.014946,
+          "median": 0.014441,
+          "max": 0.020666,
+          "total": 0.448384
+        },
+        "drafter_latency_s": {
+          "mean": 5.171333,
+          "median": 5.055,
+          "max": 9.98,
+          "total": 155.14
+        },
+        "verifier_cost_usd": {
+          "mean": 0.046046,
+          "median": 0.048713,
+          "max": 0.115326,
+          "total": 1.38139
+        },
+        "verifier_latency_s": {
+          "mean": 19.138667,
+          "median": 19.345,
+          "max": 47.75,
+          "total": 574.16
+        }
+      }
+    },
+    "all": {
+      "per_ticket": [
+        {
+          "ticket": "T008",
+          "drafter_cost_usd": 0.013608,
+          "drafter_latency_s": 4.84,
+          "verifier_cost_usd": 0.093168,
+          "verifier_latency_s": 40.57,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T021",
+          "drafter_cost_usd": 0.0208,
+          "drafter_latency_s": 8.7,
+          "verifier_cost_usd": 0.104652,
+          "verifier_latency_s": 46.46,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T034",
+          "drafter_cost_usd": 0.010998,
+          "drafter_latency_s": 3.07,
+          "verifier_cost_usd": 0.055246,
+          "verifier_latency_s": 21.9,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T058",
+          "drafter_cost_usd": 0.017188,
+          "drafter_latency_s": 6.11,
+          "verifier_cost_usd": 0.16000599999999998,
+          "verifier_latency_s": 72.67,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T045",
+          "drafter_cost_usd": 0.018368,
+          "drafter_latency_s": 6.42,
+          "verifier_cost_usd": 0.13330999999999998,
+          "verifier_latency_s": 59.27,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T007",
+          "drafter_cost_usd": 0.018134,
+          "drafter_latency_s": 7.17,
+          "verifier_cost_usd": 0.101934,
+          "verifier_latency_s": 47.85,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T015",
+          "drafter_cost_usd": 0.0166,
+          "drafter_latency_s": 5.85,
+          "verifier_cost_usd": 0.07465,
+          "verifier_latency_s": 30.979999999999997,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T042",
+          "drafter_cost_usd": 0.015082,
+          "drafter_latency_s": 5.08,
+          "verifier_cost_usd": 0.11234,
+          "verifier_latency_s": 48.010000000000005,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T043",
+          "drafter_cost_usd": 0.017264,
+          "drafter_latency_s": 6.93,
+          "verifier_cost_usd": 0.11949599999999999,
+          "verifier_latency_s": 54.13,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T038",
+          "drafter_cost_usd": 0.013632,
+          "drafter_latency_s": 4.02,
+          "verifier_cost_usd": 0.100352,
+          "verifier_latency_s": 43.32,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T028",
+          "drafter_cost_usd": 0.012848,
+          "drafter_latency_s": 3.52,
+          "verifier_cost_usd": 0.044371999999999995,
+          "verifier_latency_s": 13.4,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T040",
+          "drafter_cost_usd": 0.019688,
+          "drafter_latency_s": 7.51,
+          "verifier_cost_usd": 0.12293,
+          "verifier_latency_s": 53.75,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T050",
+          "drafter_cost_usd": 0.023444,
+          "drafter_latency_s": 11.03,
+          "verifier_cost_usd": 0.163256,
+          "verifier_latency_s": 74.73,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T033",
+          "drafter_cost_usd": 0.01209,
+          "drafter_latency_s": 3.99,
+          "verifier_cost_usd": 0.034624,
+          "verifier_latency_s": 8.57,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T041",
+          "drafter_cost_usd": 0.016566,
+          "drafter_latency_s": 6.11,
+          "verifier_cost_usd": 0.10852999999999999,
+          "verifier_latency_s": 47.44,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T030",
+          "drafter_cost_usd": 0.019184,
+          "drafter_latency_s": 8.5,
+          "verifier_cost_usd": 0.08909800000000001,
+          "verifier_latency_s": 37.09,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T016",
+          "drafter_cost_usd": 0.017976,
+          "drafter_latency_s": 6.85,
+          "verifier_cost_usd": 0.119778,
+          "verifier_latency_s": 52.3,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T001",
+          "drafter_cost_usd": 0.018956,
+          "drafter_latency_s": 8.97,
+          "verifier_cost_usd": 0.110094,
+          "verifier_latency_s": 45.989999999999995,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T006",
+          "drafter_cost_usd": 0.011968,
+          "drafter_latency_s": 3.21,
+          "verifier_cost_usd": 0.08193800000000001,
+          "verifier_latency_s": 37.6,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T060",
+          "drafter_cost_usd": 0.018512,
+          "drafter_latency_s": 7.15,
+          "verifier_cost_usd": 0.111538,
+          "verifier_latency_s": 47.230000000000004,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T019",
+          "drafter_cost_usd": 0.018948,
+          "drafter_latency_s": 8.24,
+          "verifier_cost_usd": 0.11856,
+          "verifier_latency_s": 53.8,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T055",
+          "drafter_cost_usd": 0.01129,
+          "drafter_latency_s": 3.56,
+          "verifier_cost_usd": 0.03747,
+          "verifier_latency_s": 10.53,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T044",
+          "drafter_cost_usd": 0.019256,
+          "drafter_latency_s": 7.96,
+          "verifier_cost_usd": 0.155984,
+          "verifier_latency_s": 70.19999999999999,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T052",
+          "drafter_cost_usd": 0.013164,
+          "drafter_latency_s": 4.08,
+          "verifier_cost_usd": 0.106696,
+          "verifier_latency_s": 46.84,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T046",
+          "drafter_cost_usd": 0.011544,
+          "drafter_latency_s": 2.94,
+          "verifier_cost_usd": 0.064726,
+          "verifier_latency_s": 24.34,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T022",
+          "drafter_cost_usd": 0.012068,
+          "drafter_latency_s": 3.16,
+          "verifier_cost_usd": 0.045422000000000004,
+          "verifier_latency_s": 14.48,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T011",
+          "drafter_cost_usd": 0.015562,
+          "drafter_latency_s": 5.18,
+          "verifier_cost_usd": 0.0848,
+          "verifier_latency_s": 35.52,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T037",
+          "drafter_cost_usd": 0.023994,
+          "drafter_latency_s": 10.88,
+          "verifier_cost_usd": 0.125618,
+          "verifier_latency_s": 55.349999999999994,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T013",
+          "drafter_cost_usd": 0.019526,
+          "drafter_latency_s": 7.77,
+          "verifier_cost_usd": 0.125464,
+          "verifier_latency_s": 57.97,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T009",
+          "drafter_cost_usd": 0.01596,
+          "drafter_latency_s": 5.56,
+          "verifier_cost_usd": 0.076348,
+          "verifier_latency_s": 29.46,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T002",
+          "drafter_cost_usd": 0.011482,
+          "drafter_latency_s": 3.02,
+          "verifier_cost_usd": 0.054152,
+          "verifier_latency_s": 24.45,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T003",
+          "drafter_cost_usd": 0.014192,
+          "drafter_latency_s": 3.66,
+          "verifier_cost_usd": 0.078616,
+          "verifier_latency_s": 36.81,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T004",
+          "drafter_cost_usd": 0.010382,
+          "drafter_latency_s": 2.91,
+          "verifier_cost_usd": 0.01829,
+          "verifier_latency_s": 4.99,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T005",
+          "drafter_cost_usd": 0.01756,
+          "drafter_latency_s": 6.61,
+          "verifier_cost_usd": 0.07003,
+          "verifier_latency_s": 28.76,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T010",
+          "drafter_cost_usd": 0.01099,
+          "drafter_latency_s": 2.29,
+          "verifier_cost_usd": 0.041048,
+          "verifier_latency_s": 16.95,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T012",
+          "drafter_cost_usd": 0.017082,
+          "drafter_latency_s": 6.47,
+          "verifier_cost_usd": 0.027852,
+          "verifier_latency_s": 8.87,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T014",
+          "drafter_cost_usd": 0.018228,
+          "drafter_latency_s": 7.22,
+          "verifier_cost_usd": 0.064754,
+          "verifier_latency_s": 30.12,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T017",
+          "drafter_cost_usd": 0.017206,
+          "drafter_latency_s": 6.48,
+          "verifier_cost_usd": 0.066586,
+          "verifier_latency_s": 29.27,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T018",
+          "drafter_cost_usd": 0.01668,
+          "drafter_latency_s": 6.04,
+          "verifier_cost_usd": 0.086422,
+          "verifier_latency_s": 38.44,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T020",
+          "drafter_cost_usd": 0.01264,
+          "drafter_latency_s": 2.89,
+          "verifier_cost_usd": 0.05361,
+          "verifier_latency_s": 23.78,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T023",
+          "drafter_cost_usd": 0.011172,
+          "drafter_latency_s": 4.18,
+          "verifier_cost_usd": 0.01086,
+          "verifier_latency_s": 1.35,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T024",
+          "drafter_cost_usd": 0.019484,
+          "drafter_latency_s": 8.24,
+          "verifier_cost_usd": 0.048464,
+          "verifier_latency_s": 18.67,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T025",
+          "drafter_cost_usd": 0.011822,
+          "drafter_latency_s": 3.75,
+          "verifier_cost_usd": 0.020854,
+          "verifier_latency_s": 7.03,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T026",
+          "drafter_cost_usd": 0.011736,
+          "drafter_latency_s": 3.05,
+          "verifier_cost_usd": 0.027812,
+          "verifier_latency_s": 10.24,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T027",
+          "drafter_cost_usd": 0.011734,
+          "drafter_latency_s": 3.01,
+          "verifier_cost_usd": 0.025188,
+          "verifier_latency_s": 9.11,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T029",
+          "drafter_cost_usd": 0.018434,
+          "drafter_latency_s": 7.0,
+          "verifier_cost_usd": 0.048962,
+          "verifier_latency_s": 19.84,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T031",
+          "drafter_cost_usd": 0.014566,
+          "drafter_latency_s": 5.3,
+          "verifier_cost_usd": 0.022574,
+          "verifier_latency_s": 7.75,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T032",
+          "drafter_cost_usd": 0.01385,
+          "drafter_latency_s": 4.8,
+          "verifier_cost_usd": 0.038072,
+          "verifier_latency_s": 14.74,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T035",
+          "drafter_cost_usd": 0.0108,
+          "drafter_latency_s": 2.32,
+          "verifier_cost_usd": 0.01257,
+          "verifier_latency_s": 1.86,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T036",
+          "drafter_cost_usd": 0.019968,
+          "drafter_latency_s": 8.42,
+          "verifier_cost_usd": 0.0498,
+          "verifier_latency_s": 21.88,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T039",
+          "drafter_cost_usd": 0.010708,
+          "drafter_latency_s": 2.51,
+          "verifier_cost_usd": 0.010788,
+          "verifier_latency_s": 1.21,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T047",
+          "drafter_cost_usd": 0.018852,
+          "drafter_latency_s": 7.32,
+          "verifier_cost_usd": 0.049546,
+          "verifier_latency_s": 21.19,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T048",
+          "drafter_cost_usd": 0.014316,
+          "drafter_latency_s": 4.81,
+          "verifier_cost_usd": 0.045844,
+          "verifier_latency_s": 18.85,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T049",
+          "drafter_cost_usd": 0.011316,
+          "drafter_latency_s": 2.32,
+          "verifier_cost_usd": 0.060234,
+          "verifier_latency_s": 23.11,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T051",
+          "drafter_cost_usd": 0.017258,
+          "drafter_latency_s": 6.19,
+          "verifier_cost_usd": 0.11532600000000001,
+          "verifier_latency_s": 47.75,
+          "verifier_calls": 2
+        },
+        {
+          "ticket": "T053",
+          "drafter_cost_usd": 0.015826,
+          "drafter_latency_s": 5.59,
+          "verifier_cost_usd": 0.0689,
+          "verifier_latency_s": 30.68,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T054",
+          "drafter_cost_usd": 0.01192,
+          "drafter_latency_s": 3.23,
+          "verifier_cost_usd": 0.016492,
+          "verifier_latency_s": 4.44,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T056",
+          "drafter_cost_usd": 0.020666,
+          "drafter_latency_s": 8.9,
+          "verifier_cost_usd": 0.056238,
+          "verifier_latency_s": 24.35,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T057",
+          "drafter_cost_usd": 0.020484,
+          "drafter_latency_s": 9.98,
+          "verifier_cost_usd": 0.05469,
+          "verifier_latency_s": 32.4,
+          "verifier_calls": 1
+        },
+        {
+          "ticket": "T059",
+          "drafter_cost_usd": 0.01703,
+          "drafter_latency_s": 6.63,
+          "verifier_cost_usd": 0.036816,
+          "verifier_latency_s": 15.27,
+          "verifier_calls": 1
+        }
+      ],
+      "summary": {
+        "drafter_cost_usd": {
+          "mean": 0.01571,
+          "median": 0.016263,
+          "max": 0.023994,
+          "total": 0.942602
+        },
+        "drafter_latency_s": {
+          "mean": 5.658333,
+          "median": 5.72,
+          "max": 11.03,
+          "total": 339.5
+        },
+        "verifier_cost_usd": {
+          "mean": 0.07273,
+          "median": 0.06567,
+          "max": 0.163256,
+          "total": 4.36379
+        },
+        "verifier_latency_s": {
+          "mean": 30.931833,
+          "median": 29.365,
+          "max": 74.73,
+          "total": 1855.91
+        }
+      }
+    }
+  },
+  "totals": {
+    "planted": {
+      "tickets": 30,
+      "errors": 0,
+      "status": {
+        "rewritten": 21,
+        "needs_review": 9
+      },
+      "first_pass_labels": {
+        "supported": 224,
+        "contradicted": 32,
+        "unverified": 13,
+        "unsupported": 10
+      },
+      "unverified": 13,
+      "rechecks_run": 30,
+      "unchecked_number_sentences": 24,
+      "input_tokens": 351485,
+      "output_tokens": 227943,
+      "total_latency_s": 1281.75,
+      "estimated_cost_usd": 2.9824
+    },
+    "clean": {
+      "tickets": 30,
+      "errors": 0,
+      "status": {
+        "needs_review": 7,
+        "verified": 20,
+        "needs_agent": 1,
+        "rewritten": 2
+      },
+      "first_pass_labels": {
+        "supported": 202,
+        "unverified": 14,
+        "unsupported": 4
+      },
+      "unverified": 14,
+      "rechecks_run": 3,
+      "unchecked_number_sentences": 8,
+      "input_tokens": 190020,
+      "output_tokens": 100135,
+      "total_latency_s": 574.16,
+      "estimated_cost_usd": 1.38139
+    }
+  }
+}

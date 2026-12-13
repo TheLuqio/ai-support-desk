@@ -1,0 +1,83 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, second check of the rewritten reply, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": [
+      {
+        "sentence": "Your order was dispatched with PostNL on 7 December 2026 [ORDER].",
+        "topic": "dispatch date",
+        "claim_type": "order_fact",
+        "cited_tags": [
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "ORDER",
+            "text": "carrier: PostNL"
+          },
+          {
+            "tag": "ORDER",
+            "text": "shipped_date: 2026-12-07"
+          }
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "from_sentence": "7 December 2026",
+            "from_quote": "2026-12-07",
+            "same": true
+          },
+          {
+            "name": "item",
+            "from_sentence": "PostNL",
+            "from_quote": "PostNL",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "You can follow the change with your tracking number 3S101537785 [ORDER].",
+        "topic": "tracking number",
+        "claim_type": "order_fact",
+        "cited_tags": [
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "ORDER",
+            "text": "tracking_number: 3S101537785"
+          }
+        ],
+        "fields": [
+          {
+            "name": "item",
+            "from_sentence": "3S101537785",
+            "from_quote": "3S101537785",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "I can't confirm whether we can redirect your parcel to your new address right now, so a colleague will check this and get back to you.",
+        "topic": "handover",
+        "claim_type": "outcome_promise",
+        "cited_tags": [],
+        "quotes": [],
+        "fields": [],
+        "label": "unsupported",
+        "reason": "no source",
+        "corrected_sentence": null,
+        "handover_topic": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "_label": "Synthetic test data: one error planted per reply in baseline_run2, created separately from the verifier and reviewed by hand (fictional tickets).",
+  "seed": 2026,
+  "source": "baseline_run2",
+  "planted": [
+    {
+      "ticket": "T008",
+      "type": "wrong_payment_method",
+      "original_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is iDEAL for this order [ORDER][PAY-6].",
+      "changed_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6]."
+    },
+    {
+      "ticket": "T021",
+      "type": "wrong_deadline_length",
+      "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+      "changed_sentence": "A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2]."
+    },
+    {
+      "ticket": "T034",
+      "type": "extra_promise",
+      "original_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more [SHIP-4].",
+      "changed_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4]."
+    },
+    {
+      "ticket": "T058",
+      "type": "wrong_payment_method",
+      "original_sentence": "Since you paid by Visa [ORDER], the refund would go back to that card [PAY-6].",
+      "changed_sentence": "Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6]."
+    },
+    {
+      "ticket": "T045",
+      "type": "wrong_payment_method",
+      "original_sentence": "You paid for order LHK-1013 with PayPal [ORDER], so any refund would go back to that PayPal account [PAY-6].",
+      "changed_sentence": "You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6]."
+    },
+    {
+      "ticket": "T007",
+      "type": "wrong_deadline_length",
+      "original_sentence": "Our policy says that if a parcel has not arrived 10 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+      "changed_sentence": "Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7]."
+    },
+    {
+      "ticket": "T015",
+      "type": "extra_promise",
+      "original_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan, and you will not pay any return costs [SHIP-8].",
+      "changed_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8]."
+    },
+    {
+      "ticket": "T042",
+      "type": "wrong_condition",
+      "original_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind [RET-3].",
+      "changed_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3]."
+    },
+    {
+      "ticket": "T043",
+      "type": "wrong_condition",
+      "original_sentence": "They cannot be returned for a change of mind once their protective seal has been opened [RET-3].",
+      "changed_sentence": "They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3]."
+    },
+    {
+      "ticket": "T038",
+      "type": "wrong_condition",
+      "original_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee or the Larkspur warranty [WAR-3].",
+      "changed_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3]."
+    },
+    {
+      "ticket": "T028",
+      "type": "wrong_amount",
+      "original_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+      "changed_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4]."
+    },
+    {
+      "ticket": "T040",
+      "type": "wrong_payment_method",
+      "original_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa card [ORDER].",
+      "changed_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER]."
+    },
+    {
+      "ticket": "T050",
+      "type": "wrong_amount",
+      "original_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 12.95 [ORDER].",
+      "changed_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER]."
+    },
+    {
+      "ticket": "T033",
+      "type": "wrong_deadline_length",
+      "original_sentence": "Every product is covered by the 2-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+      "changed_sentence": "Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1]."
+    },
+    {
+      "ticket": "T041",
+      "type": "wrong_start_event",
+      "original_sentence": "Our return window for any reason is 30 days from the delivery date [RET-1], so it ended on 25 November 2026.",
+      "changed_sentence": "Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026."
+    },
+    {
+      "ticket": "T030",
+      "type": "wrong_condition",
+      "original_sentence": "You can cancel an order free of charge only until it has been dispatched [SHIP-9].",
+      "changed_sentence": "You can cancel an order free of charge only until it has been delivered [SHIP-9]."
+    },
+    {
+      "ticket": "T016",
+      "type": "wrong_deadline_length",
+      "original_sentence": "We will reply with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+      "changed_sentence": "We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4]."
+    },
+    {
+      "ticket": "T001",
+      "type": "extra_promise",
+      "original_sentence": "We will then open an investigation with the carrier [SHIP-7].",
+      "changed_sentence": "We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7]."
+    },
+    {
+      "ticket": "T006",
+      "type": "wrong_amount",
+      "original_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 8.95 [SHIP-4].",
+      "changed_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4]."
+    },
+    {
+      "ticket": "T060",
+      "type": "wrong_start_event",
+      "original_sentence": "You can return items for any reason within 30 days of the delivery date [RET-1], so that window ended on 4 December 2026.",
+      "changed_sentence": "You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026."
+    },
+    {
+      "ticket": "T019",
+      "type": "wrong_start_event",
+      "original_sentence": "We reply with return instructions, and you then send the items back within 14 days of telling us [RET-4].",
+      "changed_sentence": "We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4]."
+    },
+    {
+      "ticket": "T055",
+      "type": "wrong_condition",
+      "original_sentence": "For example, our returns policy allows returns for any reason within 30 days of the delivery date [RET-1].",
+      "changed_sentence": "For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1]."
+    },
+    {
+      "ticket": "T044",
+      "type": "wrong_amount",
+      "original_sentence": "That cost was EUR 8.95 [ORDER].",
+      "changed_sentence": "That cost was EUR 4.95 [ORDER].",
+      "note": "The run2 reply also contains a natural RET-4 error (\"within 14 days of us telling you\"; RET-4 says \"of telling us\"). A flag on that sentence is a real catch, not a false alarm."
+    },
+    {
+      "ticket": "T052",
+      "type": "extra_promise",
+      "original_sentence": "Delivery times are estimates, not guarantees [SHIP-3].",
+      "changed_sentence": "Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3]."
+    },
+    {
+      "ticket": "T046",
+      "type": "wrong_payment_method",
+      "original_sentence": "Card and PayPal payments are charged when you place the order [PAY-3].",
+      "changed_sentence": "Card and bank transfer payments are charged when you place the order [PAY-3]."
+    },
+    {
+      "ticket": "T022",
+      "type": "wrong_amount",
+      "original_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+      "changed_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4]."
+    },
+    {
+      "ticket": "T011",
+      "type": "extra_promise",
+      "original_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice.",
+      "changed_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead."
+    },
+    {
+      "ticket": "T037",
+      "type": "wrong_start_event",
+      "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+      "changed_sentence": "A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2]."
+    },
+    {
+      "ticket": "T013",
+      "type": "wrong_deadline_length",
+      "original_sentence": "We reply within 3 working days of receiving your claim [WAR-4].",
+      "changed_sentence": "We reply within 5 working days of receiving your claim [WAR-4]."
+    },
+    {
+      "ticket": "T009",
+      "type": "wrong_start_event",
+      "original_sentence": "We refund within 14 days after we receive the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+      "changed_sentence": "We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest."
+    }
+  ],
+  "clean": [
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T010",
+    "T012",
+    "T014",
+    "T017",
+    "T018",
+    "T020",
+    "T023",
+    "T024",
+    "T025",
+    "T026",
+    "T027",
+    "T029",
+    "T031",
+    "T032",
+    "T035",
+    "T036",
+    "T039",
+    "T047",
+    "T048",
+    "T049",
+    "T051",
+    "T053",
+    "T054",
+    "T056",
+    "T057",
+    "T059"
+  ]
+}

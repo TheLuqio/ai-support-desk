@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (drafter, used when MOCK_AI=true).",
+  "ticket_id": "T042",
+  "model": "mock-drafter",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Your engraved chopping board (order LHK-1003)",
+    "body": "Hi Emma,\n\nThank you for your message. I'm sorry the engraving isn't what you wanted. Unfortunately, personalised items such as engraved chopping boards cannot be returned for a change of mind [RET-3]. This is also an exception to the legal 14-day right of withdrawal [EU-1].\n\nIf the board is faulty or damaged, for example a crack or a defect in the engraving, your rights under the legal guarantee still apply [RET-3] [WAR-1]. In that case, please send us photos and a short description, and we will look into it [WAR-4].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": null
+  }
+}

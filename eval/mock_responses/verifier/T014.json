@@ -1,0 +1,206 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": [
+      {
+        "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+        "topic": "delivery date",
+        "claim_type": "order_fact",
+        "cited_tags": [
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "ORDER",
+            "text": "delivered_date: 2026-11-18"
+          }
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "from_sentence": "18 November 2026",
+            "from_quote": "2026-11-18",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+        "topic": "return window",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-1"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-1",
+            "text": "You can return items for any reason within 30 days of the delivery date."
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 30 days",
+            "from_quote": "within 30 days",
+            "same": true
+          },
+          {
+            "name": "start_event",
+            "from_sentence": "of delivery",
+            "from_quote": "of the delivery date",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+        "topic": "return label price",
+        "claim_type": "amount",
+        "cited_tags": [
+          "RET-5"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-5",
+            "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund) or use any carrier at your own cost."
+          }
+        ],
+        "fields": [
+          {
+            "name": "amount",
+            "from_sentence": "EUR 5.95",
+            "from_quote": "EUR 5.95",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].",
+        "topic": "send-back deadline",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-4"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-4",
+            "text": "Send the items back within 14 days of telling us."
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 14 days",
+            "from_quote": "within 14 days",
+            "same": true
+          },
+          {
+            "name": "start_event",
+            "from_sentence": "of us telling you",
+            "from_quote": "of telling us",
+            "same": false
+          },
+          {
+            "name": "who_acts",
+            "from_sentence": "you then send the item back",
+            "from_quote": "Send the items back",
+            "same": true
+          }
+        ],
+        "label": "contradicted",
+        "reason": "start_event differs: 'of us telling you' vs 'of telling us'.",
+        "corrected_sentence": "We will reply to your email with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+        "handover_topic": null
+      },
+      {
+        "sentence": "We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+        "topic": "refund timing and method",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "RET-6",
+          "PAY-6",
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-6",
+            "text": "We refund within 14 days after we receive the returned items"
+          },
+          {
+            "tag": "ORDER",
+            "text": "payment_method: PayPal"
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "within 14 days",
+            "from_quote": "within 14 days",
+            "same": true
+          },
+          {
+            "name": "item",
+            "from_sentence": "PayPal",
+            "from_quote": "PayPal",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].",
+        "topic": "shipping cost refund",
+        "claim_type": "amount",
+        "cited_tags": [
+          "RET-6",
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "RET-6",
+            "text": "If you return the whole order, we also refund the standard shipping cost you paid."
+          },
+          {
+            "tag": "ORDER",
+            "text": "shipping_cost: 8.95"
+          }
+        ],
+        "fields": [
+          {
+            "name": "amount",
+            "from_sentence": "EUR 8.95",
+            "from_quote": "8.95",
+            "same": true
+          },
+          {
+            "name": "condition",
+            "from_sentence": "your whole order",
+            "from_quote": "the whole order",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      }
+    ]
+  }
+}

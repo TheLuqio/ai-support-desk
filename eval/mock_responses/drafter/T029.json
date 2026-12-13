@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (drafter, used when MOCK_AI=true). It deliberately contains an unsupported claim (redirecting the parcel), to show the kind of error the verifier should catch.",
+  "ticket_id": "T029",
+  "model": "mock-drafter",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Changing the delivery address (order LHK-1015)",
+    "body": "Hi Daan,\n\nThanks for letting us know about your move. Your order was dispatched with PostNL on 7 December 2026 [ORDER]. We will ask PostNL to redirect the parcel to your new address in Utrecht, which usually adds 1 working day to the delivery time [SHIP-6]. You can follow the change with your tracking number 3S101537785 [ORDER].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": null
+  }
+}

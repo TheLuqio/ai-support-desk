@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ view.ticket.id }} - Larkspur Support Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% macro status(s) %}<span class="st-{{ s | replace(' ', '_') }}">{{ s | status_name }}</span>{% endmacro %}
+{% macro paragraphs(paras, side) %}
+  {% for para in paras %}<p>{% for s in para %}<span class="{% if s.changed %}changed-{{ side }}{% endif %}{% if s.planted %} planted{% endif %}">{{ s.text }}</span> {% endfor %}</p>{% endfor %}
+{% endmacro %}
+{% macro quotes(c) %}
+  {% for q in c.quotes %}<div class="quote">[{{ q.tag }}] "{{ q.text }}"</div>{% endfor %}
+  {% for n in c.notes %}<div class="quote">Check: {{ n }}</div>{% endfor %}
+{% endmacro %}
+{% macro problem(c) %}
+  <li>
+    <strong class="lb-{{ c.label }}">{{ c.label | label_name }}</strong>: {{ c.sentence }}
+    {% if c.reason %}<div>{{ c.friendly_reason }}</div>{% endif %}
+    {% if c.change %}<div>{{ 'Corrected to' if c.change.action == 'corrected' else 'Replaced by' }}: <em>{{ c.change.new }}</em></div>{% endif %}
+    {% if c.quotes or c.notes or c.friendly_reason != c.reason %}
+      <details><summary>Show details</summary>
+        {% if c.friendly_reason != c.reason %}<div class="quote">Checker's reason: {{ c.reason }}</div>{% endif %}
+        {{ quotes(c) }}
+      </details>
+    {% endif %}
+  </li>
+{% endmacro %}
+
+<header>
+  <h1>Larkspur Support Desk</h1>
+  <p class="muted">Replies are written with AI help and checked against our policies. A person approves every reply.</p>
+</header>
+
+<div class="layout">
+  <nav>
+    <form method="get" action="{{ url_for('index') }}">
+      <label for="status">Show</label>
+      <select id="status" name="status" data-autosubmit>
+        {% for f in filters %}
+          <option value="{{ f }}" {% if f == wanted %}selected{% endif %}>{{ f | status_name }} ({{ counts[f] }})</option>
+        {% endfor %}
+      </select>
+      <noscript><button type="submit">Filter</button></noscript>
+    </form>
+    <ul class="tickets">
+      {% for row in rows %}
+        <li{% if row.id == view.ticket.id %} class="active"{% endif %}>
+          <a href="{{ url_for('index', ticket=row.id, status=wanted) }}"><strong>{{ row.id }}</strong></a>
+          {{ status(row.status) }}
+          <div class="muted">{{ row.preview }}</div>
+          {% if row.planted or row.live or row.decision %}
+            <div class="small muted">{% if row.planted %}test: planted error {% endif %}{% if row.live %}live {% endif %}{% if row.decision %}{{ row.decision }}{% endif %}</div>
+          {% endif %}
+        </li>
+      {% else %}
+        <li class="muted">No tickets here.</li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<p class="flash">{{ message }}</p>{% endfor %}
+    {% endwith %}
+
+    <h2>{{ view.ticket.id }}: {{ status(view.status) }}</h2>
+    <p class="muted">
+      Expected: {{ view.ticket.expected | replace('_', ' ') }}
+      {% if view.subject %} | Subject: {{ view.subject }}{% endif %}
+      {% if view.source == 'live' %} | Live run {{ view.live_at }}{% elif view.source == 'saved' %} | Saved result ({{ view.set }} set){% endif %}
+      {% if has_live %} |
+        {% if use_saved %}Showing the saved result ({{ saved_status | status_name }}). <a href="{{ url_for('index', ticket=view.ticket.id, status=wanted) }}">Show the live run</a>
+        {% else %}<a href="{{ url_for('index', ticket=view.ticket.id, status=wanted, source='saved') }}">Show the saved result ({{ saved_status | status_name }})</a>{% endif %}
+      {% endif %}
+    </p>
+    <form method="post" action="{{ url_for('run_live', ticket_id=view.ticket.id, status=wanted) }}" data-run-live>
+      <button type="submit" {% if not live_allowed %}disabled{% endif %}>Run live</button>
+      <span class="small muted"{% if not live_allowed %} title="{{ live_reason }}"{% endif %}>{{ live_reason if live_allowed else 'Live checking is off (demo mode).' }}</span>
+    </form>
+
+    <h3>Customer wrote</h3>
+    <blockquote>{{ view.ticket.message }}</blockquote>
+
+    <h3>Order{% if view.order.id %} {{ view.order.id }}{% endif %}</h3>
+    {% if view.order.missing %}
+      <p class="muted">{{ view.order.missing }}</p>
+    {% else %}
+      <dl>{% for label, value in view.order.facts %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
+    {% endif %}
+
+    {% if view.plant %}
+      <div class="note">
+        <strong>Test: planted error ({{ view.plant.type | replace('_', ' ') }})</strong>
+        <p class="small muted">Synthetic test data: one sentence of the first draft was changed before checking.</p>
+        <p>Original: {{ view.plant.original_sentence }}</p>
+        <p>Planted: <span class="planted">{{ view.plant.changed_sentence }}</span></p>
+      </div>
+    {% endif %}
+
+    <h3>Suggested reply</h3>
+    {% if view.agent_note %}<p class="muted">Note from the drafter: {{ view.agent_note }}</p>{% endif %}
+    {% if view.status == 'not run' %}
+      <p>Not checked yet{% if view.error %}: {{ 'API usage limit reached' if 'usage limit' in view.error else view.error }}{% endif %}.</p>
+      {% if view.draft_body %}<p class="muted">First draft (not checked):</p><div class="text">{{ view.draft_body }}</div>{% endif %}
+    {% else %}
+      {% set edited = decision and decision.decision == 'edited' %}
+      <textarea id="reply" rows="14" readonly data-original="{{ view.final_text }}">{{ decision.reply if edited else view.final_text }}</textarea>
+      {% if edited %}<p class="small muted">Showing your saved edit. <button type="button" class="link" data-reset>Reset to the checked reply</button></p>{% endif %}
+      <details><summary>Show sources</summary><div class="text small">{{ view.final_body }}</div></details>
+    {% endif %}
+    <div class="actions" id="actions" data-url="{{ url_for('decide', ticket_id=view.ticket.id) }}" data-source="{{ view.source or '' }}">
+      <button type="button" class="primary" data-decision="approved" {% if view.status == 'not run' %}disabled{% endif %}>Approve</button>
+      <button type="button" data-edit {% if view.status == 'not run' %}disabled{% endif %}>Edit</button>
+      <button type="button" data-decision="escalated">Escalate</button>
+      <span id="decision" class="muted">
+        {% if decision %}Current decision: <strong>{{ decision.decision }}</strong> at {{ decision.decided_at }}{% if history|length > 1 %} ({{ history|length }} decisions){% endif %}{% else %}No decision yet.{% endif %}
+      </span>
+    </div>
+
+    {% if view.status != 'not run' %}
+      {% set found = view.claims | rejectattr('label', 'equalto', 'supported') | list %}
+      {% set ok = view.claims | selectattr('label', 'equalto', 'supported') | list %}
+      <h3>What the checker found</h3>
+      {% for p in view.problems %}<p class="st-needs_agent" title="{{ p.original }}">{{ p.text }}</p>{% endfor %}
+      {% if found %}
+        <ul class="found">{% for c in found %}{{ problem(c) }}{% endfor %}</ul>
+      {% else %}
+        <p>No problems found.</p>
+      {% endif %}
+      {% if view.recheck %}
+        <p class="small muted">Second check after correcting: {{ view.recheck.status }}{% if view.recheck.status == 'done' and not view.recheck.open %}, nothing left to fix{% endif %}.</p>
+        {% if view.recheck.open %}<ul class="found">{% for c in view.recheck.open %}{{ problem(c) }}{% endfor %}</ul>{% endif %}
+      {% endif %}
+      {% if ok %}
+        <details>
+          <summary>Show details: {{ ok|length }} claim{{ '' if ok|length == 1 else 's' }} OK</summary>
+          <ul class="found">
+            {% for c in ok %}<li><strong class="lb-supported">OK</strong>: {{ c.sentence }}{{ quotes(c) }}</li>{% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    {% endif %}
+
+    {% if view.compare %}
+      <details class="compare-box">
+        <summary>Compare with first draft ({{ view.compare.changed }} changed sentence{{ '' if view.compare.changed == 1 else 's' }})</summary>
+        <div class="compare">
+          <div>
+            <p class="muted">First draft{% if view.plant %} (with the planted error){% endif %}</p>
+            <div class="text">{{ paragraphs(view.compare.old, 'old') }}</div>
+          </div>
+          <div>
+            <p class="muted">Suggested reply</p>
+            <div class="text">{{ paragraphs(view.compare.new, 'new') }}<p class="muted">{{ view.disclosure }}</p></div>
+          </div>
+        </div>
+      </details>
+    {% endif %}
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

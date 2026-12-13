@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (drafter, used when MOCK_AI=true).",
+  "ticket_id": "T007",
+  "model": "mock-drafter",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Your hand blender has not arrived (order LHK-1009)",
+    "body": "Hi Ana,\n\nI'm sorry your hand blender has not arrived yet. Your order was dispatched with DHL on 6 November 2026 [ORDER], which is more than 10 working days ago.\n\nWhen a parcel has not arrived 10 working days after dispatch, we open an investigation with the carrier. This takes up to 5 working days [SHIP-7]. If DHL confirms the parcel is lost, you can choose between a free replacement and a full refund, including shipping costs [SHIP-7].\n\nWe will let you know as soon as we hear back from DHL.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": "Open a DHL investigation for tracking number JD100990271."
+  }
+}

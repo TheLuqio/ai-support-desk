@@ -1,0 +1,27 @@
+models:
+  drafter: claude-sonnet-5-5
+  verifier: claude-sonnet-5-5
+
+drafter:
+  max_tokens: 2000
+
+verifier:
+  max_tokens: 16000
+
+disclosure: "This reply was written with the help of an AI assistant and checked by a member of our support team."
+
+pricing:
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-haiku-5-5: {input: 0.10, output: 0.50}
+
+shop:
+  name: Larkspur Home & Kitchen
+  today: "2026-12-07"
+
+paths:
+  shop_dir: shop
+  tickets: eval/test_tickets.json
+  mock_responses: eval/mock_responses
+  results: eval/results
+  planted_errors: eval/planted_errors.json
+  app_db: app.db

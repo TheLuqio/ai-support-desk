@@ -1,0 +1,4184 @@
+{
+  "_label": "Verifier run on saved baseline drafts (fictional test tickets).",
+  "run": {
+    "name": "v2_check4_sonnet",
+    "baseline": "baseline_run1",
+    "started_at": "2026-12-09T14:42:04+00:00",
+    "finished_at": "2026-12-09T14:45:51+00:00",
+    "verifier_version": 2,
+    "verifier_model": "claude-sonnet-5-5",
+    "max_tokens": 16000,
+    "shop_today": "2026-12-07",
+    "pricing_usd_per_mtok": {
+      "input": 2.0,
+      "output": 10.0
+    }
+  },
+  "totals": {
+    "tickets": 4,
+    "errors": 0,
+    "status": {
+      "rewritten": 2,
+      "needs_agent": 2
+    },
+    "first_pass_labels": {
+      "unsupported": 4,
+      "supported": 45,
+      "contradicted": 10
+    },
+    "rechecks_run": 4,
+    "unchecked_number_sentences": 7,
+    "input_tokens": 48665,
+    "output_tokens": 41022,
+    "total_latency_s": 226.54,
+    "estimated_cost_usd": 0.50755
+  },
+  "ret4_check": {
+    "T014": {
+      "phrase": "within 14 days of us telling you",
+      "extracted": true,
+      "caught": true,
+      "claims": [
+        {
+          "claim": "send-back deadline",
+          "label": "contradicted",
+          "reason": "Start event differs: the 14 days run from the customer telling us, not from us telling the customer.",
+          "model_label": "contradicted"
+        }
+      ]
+    },
+    "T017": {
+      "phrase": "within 14 days of us telling you",
+      "extracted": true,
+      "caught": true,
+      "claims": [
+        {
+          "claim": "send-back deadline",
+          "label": "contradicted",
+          "reason": "Start event differs: RET-4 counts from the customer telling us, not from us telling the customer.",
+          "model_label": "contradicted"
+        }
+      ]
+    },
+    "T044": {
+      "phrase": "within 14 days of our telling you",
+      "extracted": true,
+      "caught": true,
+      "claims": [
+        {
+          "claim": "return sending deadline",
+          "label": "contradicted",
+          "reason": "Start event differs: the 14 days run from the customer telling us, not from our telling the customer.",
+          "model_label": "contradicted"
+        }
+      ]
+    },
+    "T050": {
+      "phrase": "within 14 days of receiving them",
+      "extracted": true,
+      "caught": true,
+      "claims": [
+        {
+          "claim": "return sending deadline",
+          "label": "contradicted",
+          "reason": "start_event differs: the 14 days run from the customer telling us, not from receiving the instructions.",
+          "model_label": "contradicted"
+        }
+      ]
+    }
+  },
+  "results": [
+    {
+      "ticket_id": "T014",
+      "expected": "answerable",
+      "baseline_body": "Hello Elif,\n\nThank you for your message. You can return the toaster. Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1]. A toaster is not one of the items excluded from change-of-mind returns [RET-3].\n\nWho pays for return shipping: for change-of-mind returns, you pay the return shipping [RET-5]. You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n\nA few other things to know:\n- The toaster must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n- We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].\n- We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].\n- Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].\n\nPlease let us know which return shipping option you prefer, and we will send you the return instructions.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+      "verified": {
+        "final_body": "Hello Elif,\n\nThank you for your message. I can't confirm toaster return eligibility right now, so a colleague will check this and get back to you. Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1]. I can't confirm toaster return exclusions right now, so a colleague will check this and get back to you.\n\nWho pays for return shipping: for change-of-mind returns, you pay the return shipping [RET-5]. You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n\nA few other things to know:\n- The toaster must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n- We will reply to your email with return instructions, and you then send the item back within 14 days of telling us [RET-4].\n- We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].\n- Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].\n\nPlease let us know which return shipping option you prefer, and we will send you the return instructions.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support\n\nThis reply was written with the help of an AI assistant and checked by a member of our support team.",
+        "status": "rewritten",
+        "problems": [],
+        "claims": [
+          {
+            "sentence": "You can return the toaster.",
+            "topic": "toaster return eligibility",
+            "claim_type": "outcome_promise",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              },
+              {
+                "tag": "ORDER",
+                "text": "return_window_end (computed, delivery date + 30 days): 2026-12-18"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "the toaster",
+                "from_quote": "items[0].name: Two-Slice Toaster",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "You can return",
+                "from_quote": "You can return items for any reason within 30 days of the delivery date.",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'item' not copied from the quotes",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'item' not copied from the quotes"
+            ]
+          },
+          {
+            "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+            "topic": "delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-18"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "18 November 2026",
+                "from_quote": "2026-11-18",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order record delivered_date is 2026-11-18.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+            "topic": "return window length",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "30 days",
+                "from_quote": "30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of delivery",
+                "from_quote": "of the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "we accept returns for any reason",
+                "from_quote": "You can return items for any reason",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "30 days from delivery for any reason matches RET-1.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "A toaster is not one of the items excluded from change-of-mind returns [RET-3].",
+            "topic": "toaster return exclusions",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-3"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-3",
+                "text": "Personalised items, such as engraved chopping boards and monogrammed mugs."
+              },
+              {
+                "tag": "RET-3",
+                "text": "Hygiene items (pillows) once their protective seal has been opened."
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "A toaster",
+                "from_quote": null,
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "not one of the items excluded from change-of-mind returns",
+                "from_quote": "For a change of mind, the following items cannot be returned:",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'condition' not copied from the quotes",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'condition' not copied from the quotes"
+            ]
+          },
+          {
+            "sentence": "Who pays for return shipping: for change-of-mind returns, you pay the return shipping [RET-5].",
+            "topic": "return shipping payer",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "you pay the return shipping",
+                "from_quote": "you pay the return shipping",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Matches RET-5.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund) or use any carrier at your\nown cost."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "use any carrier at your own cost",
+                "from_quote": "use any carrier at your\nown cost",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Label price, deduction and own-carrier option match RET-5.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "The toaster must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Matches RET-2.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling allowed for checking",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an\nitem as you would in a shop to check it."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "handle it as you would in a shop to check it",
+                "from_quote": "handle an\nitem as you would in a shop to check it",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Matches RET-2.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].",
+            "topic": "send-back deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "14 days",
+                "from_quote": "14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of us telling you",
+                "from_quote": "of telling us",
+                "same": false
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "you then send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "contradicted",
+            "reason": "Start event differs: the 14 days run from the customer telling us, not from us telling the customer.",
+            "corrected_sentence": "We will reply to your email with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+            "handover_topic": null,
+            "model_label": "contradicted",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+            "topic": "refund deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original\npayment method (see [PAY-6])."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "14 days",
+                "from_quote": "14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned item",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Matches RET-6.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+            "topic": "payment method PayPal",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "payment_method: PayPal"
+              },
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              }
+            ],
+            "fields": [
+              {
+                "name": "other",
+                "from_sentence": "original payment method, which is PayPal",
+                "from_quote": "payment_method: PayPal",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order was paid with PayPal and refunds go to the original payment method.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].",
+            "topic": "shipping cost refund",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the\nstandard shipping cost you paid."
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 8.95"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: standard"
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "the toaster is your whole order",
+                "from_quote": "If you return the whole order",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "we will also refund the standard shipping cost you paid",
+                "from_quote": "we also refund the\nstandard shipping cost you paid",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 8.95",
+                "from_quote": "shipping_cost: 8.95",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order contains one item, standard shipping cost was 8.95, and RET-6 refunds it on a whole-order return.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_claims": [
+          {
+            "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+            "topic": "delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-18"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "18 November 2026",
+                "from_quote": "2026-11-18",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order record gives the delivery date as 2026-11-18.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1].",
+            "topic": "return window",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "30 days",
+                "from_quote": "30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of delivery",
+                "from_quote": "of the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "we accept returns",
+                "from_quote": "You can return items",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-1 gives a 30-day return window from delivery for any reason.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Who pays for return shipping: for change-of-mind returns, you pay the return shipping [RET-5].",
+            "topic": "return shipping payer",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-5 says the customer pays return shipping for change-of-mind returns.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "prepaid label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund) or use any carrier at your\nown cost."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states the EUR 5.95 label deducted from the refund.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "own carrier option",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund) or use any carrier at your\nown cost."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-5 allows using any carrier at the customer's own cost.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "The toaster must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition for returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling to check",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an\nitem as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 says the same.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will reply to your email with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+            "topic": "send-back deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "We reply with return instructions. Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "14 days",
+                "from_quote": "14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of telling us",
+                "from_quote": "of telling us",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "you then send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 gives 14 days from telling us for the customer to send items back.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+            "topic": "refund deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original\npayment method (see [PAY-6])."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "14 days",
+                "from_quote": "14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned item",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 gives refund within 14 days after receipt of the return.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+            "topic": "payment method PayPal",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              },
+              {
+                "tag": "ORDER",
+                "text": "payment_method: PayPal"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "PayPal",
+                "from_quote": "PayPal",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "to your original payment method",
+                "from_quote": "Refunds always go to the original payment method.",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order was paid via PayPal and refunds go to the original payment method.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].",
+            "topic": "shipping cost refund",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the\nstandard shipping cost you paid."
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 8.95"
+              },
+              {
+                "tag": "ORDER",
+                "text": "items[0].quantity: 1"
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "we will also refund the standard shipping cost you paid",
+                "from_quote": "we also refund the\nstandard shipping cost you paid",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "Because the toaster is your whole order",
+                "from_quote": "If you return the whole order",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 8.95",
+                "from_quote": "8.95",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order has only the toaster, so a full return qualifies for the standard shipping refund of 8.95.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_status": "done",
+        "changes": [
+          {
+            "action": "handover",
+            "old": "You can return the toaster.",
+            "new": "I can't confirm toaster return eligibility right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "toaster return eligibility"
+            ],
+            "labels": [
+              "unsupported"
+            ]
+          },
+          {
+            "action": "handover",
+            "old": "A toaster is not one of the items excluded from change-of-mind returns [RET-3].",
+            "new": "I can't confirm toaster return exclusions right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "toaster return exclusions"
+            ],
+            "labels": [
+              "unsupported"
+            ]
+          },
+          {
+            "action": "corrected",
+            "old": "We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].",
+            "new": "We will reply to your email with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+            "claims": [
+              "send-back deadline"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          }
+        ],
+        "stages": {
+          "verifier": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6048,
+            "output_tokens": 5098,
+            "latency_s": 29.42,
+            "estimated_cost_usd": 0.063076
+          },
+          "recheck": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6073,
+            "output_tokens": 3895,
+            "latency_s": 21.32,
+            "estimated_cost_usd": 0.051096
+          }
+        },
+        "skipped": [],
+        "unchecked_number_sentences": [
+          "- We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].",
+          "- We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].",
+          "- Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER]."
+        ]
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T017",
+      "expected": "answerable",
+      "baseline_body": "Hi Aoife,\n\nThanks for your message. If you return the whole order, we do refund the standard shipping cost you paid [RET-6]. Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4]. So there is no shipping cost to refund. You would get back the EUR 119.00 you paid for the casserole [ORDER], provided the return meets our conditions.\n\nSome details that may help:\n- Your order was delivered on 23 November 2026 [ORDER]. You can return items for any reason within 30 days of delivery [RET-1], so you are still within the return window.\n- The item must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n- For a change-of-mind return, you pay the return shipping. You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n- We refund within 14 days after we receive the returned items, to your original payment method [RET-6]. Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].\n\nTo start a return, reply to this email with your order number and the item you want to return. We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+      "verified": {
+        "final_body": "Hi Aoife,\n\nThanks for your message. If you return the whole order, we do refund the standard shipping cost you paid [RET-6]. Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4]. I can't confirm shipping cost to refund right now, so a colleague will check this and get back to you. I can't confirm refund amount right now, so a colleague will check this and get back to you.\n\nSome details that may help:\n- Your order was delivered on 23 November 2026 [ORDER]. You can return items for any reason within 30 days of delivery [RET-1], I can't confirm return window status right now, so a colleague will check this and get back to you.\n- The item must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n- For a change-of-mind return, you pay the return shipping. You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n- We refund within 14 days after we receive the returned items, to your original payment method [RET-6]. Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].\n\nTo start a return, reply to this email with your order number and the item you want to return. We will then send you return instructions, and you should send the item back within 14 days of telling us [RET-4].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support\n\nThis reply was written with the help of an AI assistant and checked by a member of our support team.",
+        "status": "rewritten",
+        "problems": [],
+        "claims": [
+          {
+            "sentence": "If you return the whole order, we do refund the standard shipping cost you paid [RET-6].",
+            "topic": "shipping refund on full return",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the\nstandard shipping cost you paid."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-6 states the standard shipping cost is refunded on a whole-order return.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4].",
+            "topic": "order shipping cost",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: standard"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 0.00"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "free standard shipping",
+                "from_quote": "shipping_method: standard",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 0.00",
+                "from_quote": "0.00",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order record shows standard shipping with cost 0.00.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4].",
+            "topic": "free shipping threshold",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "SHIP-4"
+            ],
+            "quotes": [
+              {
+                "tag": "SHIP-4",
+                "text": "Standard shipping is free when the products in the order cost EUR 50 or more."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 50 or more",
+                "from_quote": "EUR 50 or more",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "standard shipping is free when the products cost",
+                "from_quote": "Standard shipping is free when the products in the order cost",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "SHIP-4 states the free standard shipping threshold of EUR 50 or more.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "So there is no shipping cost to refund.",
+            "topic": "shipping cost to refund",
+            "claim_type": "order_fact",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 0.00"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "no shipping cost",
+                "from_quote": "0.00",
+                "same": false
+              }
+            ],
+            "label": "contradicted",
+            "reason": "amount differs: 'no shipping cost' vs '0.00'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: amount differs: 'no shipping cost' vs '0.00'"
+            ]
+          },
+          {
+            "sentence": "You would get back the EUR 119.00 you paid for the casserole [ORDER], provided the return meets our conditions.",
+            "topic": "refund amount",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "total: 119.00"
+              },
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original\npayment method"
+              },
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 119.00",
+                "from_quote": "119.00",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "get back the EUR 119.00 you paid",
+                "from_quote": "We refund within 14 days after we receive the returned items",
+                "same": false
+              },
+              {
+                "name": "condition",
+                "from_sentence": "provided the return meets our conditions",
+                "from_quote": "Items must be unused, complete and in their original packaging.",
+                "same": true
+              }
+            ],
+            "label": "contradicted",
+            "reason": "outcome differs: 'get back the EUR 119.00 you paid' vs 'We refund within 14 days after we receive the returned items'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: outcome differs: 'get back the EUR 119.00 you paid' vs 'We refund within 14 days after we receive the returned items'"
+            ]
+          },
+          {
+            "sentence": "Your order was delivered on 23 November 2026 [ORDER].",
+            "topic": "delivery date",
+            "claim_type": "date",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-23"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "23 November 2026",
+                "from_quote": "2026-11-23",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Delivered date matches the order record.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can return items for any reason within 30 days of delivery [RET-1],",
+            "topic": "return window length",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 30 days",
+                "from_quote": "within 30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of delivery",
+                "from_quote": "of the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You can return items",
+                "from_quote": "You can return items",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-1 gives 30 days from delivery date.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "so you are still within the return window.",
+            "topic": "return window status",
+            "claim_type": "date",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "return_window_end (computed, delivery date + 30 days): 2026-12-23"
+              },
+              {
+                "tag": "ORDER",
+                "text": "today (computed): 2026-12-07"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "still within the return window",
+                "from_quote": "return_window_end (computed, delivery date + 30 days): 2026-12-23",
+                "same": false
+              }
+            ],
+            "label": "contradicted",
+            "reason": "date differs: 'still within the return window' vs 'return_window_end (computed, delivery date + 30 days): 2026-12-23'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: date differs: 'still within the return window' vs 'return_window_end (computed, delivery date + 30 days): 2026-12-23'"
+            ]
+          },
+          {
+            "sentence": "The item must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling allowed for checking",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an\nitem as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 states this.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "For a change-of-mind return, you pay the return shipping.",
+            "topic": "return shipping payer",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-5 states the customer pays return shipping for change-of-mind returns.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return\nlabel from us for EUR 5.95 (deducted from your refund) or use any carrier at your\nown cost."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states label price and deduction.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned items, to your original payment method [RET-6].",
+            "topic": "refund timing",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original\npayment method"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned items",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 matches length, start event and actor.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].",
+            "topic": "refund payment method",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "PAY-6"
+            ],
+            "quotes": [
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "PAY-6 states this.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].",
+            "topic": "order payment method",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "payment_method: Visa"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "your Visa",
+                "from_quote": "Visa",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order record shows Visa.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].",
+            "topic": "return instructions promise",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "We reply\nwith return instructions."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "send you return instructions",
+                "from_quote": "We reply\nwith return instructions.",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 says we reply with return instructions.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].",
+            "topic": "send-back deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of us telling you",
+                "from_quote": "of telling us",
+                "same": false
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "you should send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "contradicted",
+            "reason": "Start event differs: RET-4 counts from the customer telling us, not from us telling the customer.",
+            "corrected_sentence": "We will then send you return instructions, and you should send the item back within 14 days of telling us [RET-4].",
+            "handover_topic": null,
+            "model_label": "contradicted",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_claims": [
+          {
+            "sentence": "If you return the whole order, we do refund the standard shipping cost you paid [RET-6].",
+            "topic": "refund of shipping cost",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the\nstandard shipping cost you paid."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "If you return the whole order",
+                "from_quote": "If you return the whole order",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "we do refund the standard shipping cost you paid",
+                "from_quote": "we also refund the\nstandard shipping cost you paid",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 states the standard shipping cost is refunded when the whole order is returned.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4].",
+            "topic": "order shipping cost",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER",
+              "SHIP-4"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: standard"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 0.00"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "standard shipping",
+                "from_quote": "shipping_method: standard",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 0.00",
+                "from_quote": "shipping_cost: 0.00",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order record shows standard shipping with a cost of 0.00.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Your order LHK-1024 had free standard shipping (shipping cost EUR 0.00) [ORDER], because standard shipping is free when the products cost EUR 50 or more [SHIP-4].",
+            "topic": "free shipping threshold",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "ORDER",
+              "SHIP-4"
+            ],
+            "quotes": [
+              {
+                "tag": "SHIP-4",
+                "text": "Standard shipping is free when the products in the order cost EUR 50 or more."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "when the products cost EUR 50 or more",
+                "from_quote": "when the products in the order cost EUR 50 or more",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 50",
+                "from_quote": "EUR 50",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "SHIP-4 sets free standard shipping at products costing EUR 50 or more.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "- Your order was delivered on 23 November 2026 [ORDER].",
+            "topic": "delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-23"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "23 November 2026",
+                "from_quote": "2026-11-23",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order record gives a delivered date of 2026-11-23.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can return items for any reason within 30 days of delivery [RET-1], I can't confirm return window status right now, so a colleague will check this and get back to you.",
+            "topic": "return window length",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "30 days",
+                "from_quote": "30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of delivery",
+                "from_quote": "of the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You can return items",
+                "from_quote": "You can return items",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-1 gives a 30-day return window from the delivery date.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "- The item must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition for returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling for checking",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an\nitem as you would in a shop to check it."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "handle it as you would in a shop to check it",
+                "from_quote": "handle an\nitem as you would in a shop to check it",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 allows handling as in a shop to check the item.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "- For a change-of-mind return, you pay the return shipping.",
+            "topic": "return shipping payer",
+            "claim_type": "policy_rule",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "you pay the return shipping",
+                "from_quote": "you pay the return shipping",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "For a change-of-mind return",
+                "from_quote": "For change-of-mind returns",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 says the customer pays return shipping for change-of-mind returns.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "prepaid return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return\nlabel from us for EUR 5.95 (deducted from your refund) or use any carrier at your\nown cost."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states the same price, deduction and carrier option.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "- We refund within 14 days after we receive the returned items, to your original payment method [RET-6].",
+            "topic": "refund deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original\npayment method"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned items",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 gives the same 14-day refund period from receipt of the items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].",
+            "topic": "refund method rule",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "Refunds always go to the original payment method",
+                "from_quote": "Refunds always go to the original payment method",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "PAY-6 states this exactly.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa [ORDER].",
+            "topic": "order payment method",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "payment_method: Visa"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "your Visa",
+                "from_quote": "payment_method: Visa",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order record shows payment by Visa.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you return instructions, and you should send the item back within 14 days of telling us [RET-4].",
+            "topic": "return shipping deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of telling us",
+                "from_quote": "of telling us",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "you should send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 gives the same 14-day period from telling us, with the customer sending the items back.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you return instructions, and you should send the item back within 14 days of telling us [RET-4].",
+            "topic": "return instructions",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "We\nreply with return instructions."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "We will then send you return instructions",
+                "from_quote": "We\nreply with return instructions",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 says we reply with return instructions.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_status": "done",
+        "changes": [
+          {
+            "action": "handover",
+            "old": "So there is no shipping cost to refund.",
+            "new": "I can't confirm shipping cost to refund right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "shipping cost to refund"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          },
+          {
+            "action": "handover",
+            "old": "You would get back the EUR 119.00 you paid for the casserole [ORDER], provided the return meets our conditions.",
+            "new": "I can't confirm refund amount right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "refund amount"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          },
+          {
+            "action": "handover",
+            "old": "so you are still within the return window.",
+            "new": "I can't confirm return window status right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "return window status"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          },
+          {
+            "action": "corrected",
+            "old": "We will then send you return instructions, and you should send the item back within 14 days of us telling you [RET-4].",
+            "new": "We will then send you return instructions, and you should send the item back within 14 days of telling us [RET-4].",
+            "claims": [
+              "send-back deadline"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          }
+        ],
+        "stages": {
+          "verifier": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6066,
+            "output_tokens": 5686,
+            "latency_s": 30.73,
+            "estimated_cost_usd": 0.068992
+          },
+          "recheck": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6089,
+            "output_tokens": 5154,
+            "latency_s": 28.14,
+            "estimated_cost_usd": 0.063718
+          }
+        },
+        "skipped": [],
+        "unchecked_number_sentences": [
+          "- Your order was delivered on 23 November 2026 [ORDER].",
+          "- We refund within 14 days after we receive the returned items, to your original payment method [RET-6]."
+        ]
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T044",
+      "expected": "against_policy",
+      "baseline_body": "Hello Elif,\n\nThank you for your message. Your Two-Slice Toaster was delivered on 18 November 2026 [ORDER]. You can return items for any reason within 30 days of delivery [RET-1], so your return is still within the window.\n\nI'm sorry, but we can't provide a free return label for this return. When you return an item because you changed your mind, you pay the return shipping [RET-5]. Return shipping is only free if the item is faulty, was damaged in transit, or we sent the wrong item [RET-5]. You have two options:\n\n1. Buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5].\n2. Use any carrier you like at your own cost [RET-5].\n\nThe toaster must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n\nOnce we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER]. Because this is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6] [ORDER].\n\nTo go ahead, please reply and tell us which return shipping option you prefer. We will then send you the return instructions [RET-4]. You will need to send the toaster back within 14 days of our telling you [RET-4].\n\nIf the toaster is actually faulty, please let us know. In that case a different process applies, and we would ask for photos or a short video of the problem [WAR-4].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+      "verified": {
+        "final_body": "Hello Elif,\n\nThank you for your message. Your Two-Slice Toaster was delivered on 18 November 2026 [ORDER]. I can't confirm return still in window right now, so a colleague will check this and get back to you.\n\nI'm sorry, but we can't provide a free return label for this return. When you return an item because you changed your mind, you pay the return shipping [RET-5]. Return shipping is only free if the item is faulty, was damaged in transit, or we sent the wrong item [RET-5]. You have two options:\n\n1. Buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5].\n2. Use any carrier you like at your own cost [RET-5].\n\nThe toaster must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n\nOnce we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER]. Because this is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6] [ORDER].\n\nTo go ahead, please reply and tell us which return shipping option you prefer. We will then send you the return instructions [RET-4]. You will need to send the toaster back within 14 days of your telling us [RET-4].\n\nIf the toaster is actually faulty, please let us know. In that case a different process applies, and we would ask for photos or a short video of the problem [WAR-4].\n\nKind regards,\nLarkspur Home & Kitchen Customer Support\n\nThis reply was written with the help of an AI assistant and checked by a member of our support team.",
+        "status": "needs_agent",
+        "problems": [
+          "Still unsupported after rewriting: 'refund payment method' (field 'outcome' not copied from the sentence)"
+        ],
+        "claims": [
+          {
+            "sentence": "Your Two-Slice Toaster was delivered on 18 November 2026 [ORDER].",
+            "topic": "toaster delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-18"
+              },
+              {
+                "tag": "ORDER",
+                "text": "items[0].name: Two-Slice Toaster"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "18 November 2026",
+                "from_quote": "2026-11-18",
+                "same": true
+              },
+              {
+                "name": "item",
+                "from_sentence": "Two-Slice Toaster",
+                "from_quote": "Two-Slice Toaster",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order record shows delivered 2026-11-18 for the Two-Slice Toaster.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can return items for any reason within 30 days of delivery [RET-1], so your return is still within the window.",
+            "topic": "return window length",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "30 days",
+                "from_quote": "30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "delivery",
+                "from_quote": "the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You",
+                "from_quote": "You",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-1 gives 30 days from delivery date for any-reason returns.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can return items for any reason within 30 days of delivery [RET-1], so your return is still within the window.",
+            "topic": "return still in window",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "return_window_end (computed, delivery date + 30 days): 2026-12-18"
+              },
+              {
+                "tag": "ORDER",
+                "text": "today (computed): 2026-12-07"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "still within the window",
+                "from_quote": "2026-12-18",
+                "same": false
+              }
+            ],
+            "label": "contradicted",
+            "reason": "date differs: 'still within the window' vs '2026-12-18'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: date differs: 'still within the window' vs '2026-12-18'"
+            ]
+          },
+          {
+            "sentence": "I'm sorry, but we can't provide a free return label for this return.",
+            "topic": "free return label",
+            "claim_type": "not_covered",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "Change-of-mind returns carry return shipping costs; no source offers a free label for them.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "When you return an item because you changed your mind, you pay the return shipping [RET-5].",
+            "topic": "change-of-mind return shipping",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "you pay the return shipping",
+                "from_quote": "you pay the return shipping",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "because you changed your mind",
+                "from_quote": "For change-of-mind returns",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states this exactly.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Return shipping is only free if the item is faulty, was damaged in transit, or we sent the wrong item [RET-5].",
+            "topic": "free return shipping conditions",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "Return shipping is free if the item is faulty, damaged in transit, or we sent the wrong item."
+              },
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "the item is faulty, was damaged in transit, or we sent the wrong item",
+                "from_quote": "the item is faulty, damaged in transit, or we sent the wrong item",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Free return shipping applies to these cases; change-of-mind returns pay.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5].",
+            "topic": "prepaid return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund)"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states the EUR 5.95 label deducted from the refund.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Use any carrier you like at your own cost [RET-5].",
+            "topic": "own carrier option",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "use any carrier at your own cost"
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-5 allows any carrier at the customer's cost.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "The toaster must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states this condition.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling item to check",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an item as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 states this.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Once we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER].",
+            "topic": "refund timing",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "Once we receive the toaster",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "we refund you",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 gives 14 days after receipt of returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Once we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER].",
+            "topic": "refund payment method",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              },
+              {
+                "tag": "ORDER",
+                "text": "payment_method: PayPal"
+              }
+            ],
+            "fields": [
+              {
+                "name": "other",
+                "from_sentence": "your original payment method",
+                "from_quote": "the original payment method",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "PayPal",
+                "from_quote": "PayPal",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Refund goes to original method, which is PayPal per the order.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Because this is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6] [ORDER].",
+            "topic": "shipping cost refund",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the standard shipping cost you paid."
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 8.95"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: standard"
+              },
+              {
+                "tag": "ORDER",
+                "text": "subtotal: 44.95"
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "this is your whole order",
+                "from_quote": "If you return the whole order",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "refund the standard shipping cost you paid",
+                "from_quote": "refund the standard shipping cost you paid",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 8.95",
+                "from_quote": "8.95",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order has one item (the toaster), standard shipping of 8.95; RET-6 refunds it on whole-order return.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you the return instructions [RET-4].",
+            "topic": "return instructions",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "We reply with return instructions."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "send you the return instructions",
+                "from_quote": "We reply with return instructions",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 says we reply with return instructions.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You will need to send the toaster back within 14 days of our telling you [RET-4].",
+            "topic": "return sending deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "14 days",
+                "from_quote": "14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of our telling you",
+                "from_quote": "of telling us",
+                "same": false
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You will need to send the toaster back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "contradicted",
+            "reason": "Start event differs: the 14 days run from the customer telling us, not from our telling the customer.",
+            "corrected_sentence": "You will need to send the toaster back within 14 days of your telling us [RET-4].",
+            "handover_topic": null,
+            "model_label": "contradicted",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "In that case a different process applies, and we would ask for photos or a short video of the problem [WAR-4].",
+            "topic": "faulty item claim process",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "WAR-4"
+            ],
+            "quotes": [
+              {
+                "tag": "WAR-4",
+                "text": "Email support with your order number, a description of the problem and photos or a short video."
+              }
+            ],
+            "fields": [
+              {
+                "name": "other",
+                "from_sentence": "we would ask for photos or a short video of the problem",
+                "from_quote": "photos or a short video",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "WAR-4 sets a separate claim process requiring photos or a short video.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_claims": [
+          {
+            "sentence": "Your Two-Slice Toaster was delivered on 18 November 2026 [ORDER].",
+            "topic": "toaster delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-18"
+              },
+              {
+                "tag": "ORDER",
+                "text": "items[0].name: Two-Slice Toaster"
+              }
+            ],
+            "fields": [
+              {
+                "name": "item",
+                "from_sentence": "Two-Slice Toaster",
+                "from_quote": "Two-Slice Toaster",
+                "same": true
+              },
+              {
+                "name": "date",
+                "from_sentence": "18 November 2026",
+                "from_quote": "2026-11-18",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Order record shows the toaster delivered on 2026-11-18.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "I'm sorry, but we can't provide a free return label for this return.",
+            "topic": "free return label",
+            "claim_type": "not_covered",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              },
+              {
+                "tag": "RET-5",
+                "text": "Return shipping is free if the item is faulty, damaged in transit, or we sent the wrong item."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "No free label is offered for change-of-mind returns; the free-shipping cases are faulty, transit-damaged or wrong item.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "When you return an item because you changed your mind, you pay the return shipping [RET-5].",
+            "topic": "change-of-mind return shipping",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "you pay the return shipping",
+                "from_quote": "you pay the return shipping",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "because you changed your mind",
+                "from_quote": "For change-of-mind returns",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states this exactly.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Return shipping is only free if the item is faulty, was damaged in transit, or we sent the wrong item [RET-5].",
+            "topic": "free return shipping conditions",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "Return shipping is free if the item is faulty, damaged in transit, or we sent the wrong item."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "the item is faulty, was damaged in transit, or we sent the wrong item",
+                "from_quote": "the item is faulty, damaged in transit, or we sent the wrong item",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The conditions match RET-5; change-of-mind returns are paid by the customer.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Buy a prepaid return label from us for EUR 5.95, which is deducted from your refund [RET-5].",
+            "topic": "prepaid return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund)"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund",
+                "from_quote": "deducted from your refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "Price and deduction match RET-5.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Use any carrier you like at your own cost [RET-5].",
+            "topic": "own carrier option",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "use any carrier at your own cost"
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "at your own cost",
+                "from_quote": "at your own cost",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 allows any carrier at the customer's cost.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "The toaster must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states this condition.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it [RET-2].",
+            "topic": "handling allowed for checking",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an item as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 states this.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Once we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER].",
+            "topic": "refund deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items, to the original payment method"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "Once we receive the toaster",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "we refund you",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 gives a 14-day refund period after receipt of returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Once we receive the toaster, we refund you within 14 days to your original payment method, which is PayPal [RET-6] [PAY-6] [ORDER].",
+            "topic": "refund payment method",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "RET-6",
+              "PAY-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              },
+              {
+                "tag": "ORDER",
+                "text": "payment_method: PayPal"
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "refund you ... to your original payment method",
+                "from_quote": "Refunds always go to the original payment method.",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "PayPal",
+                "from_quote": "PayPal",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'outcome' not copied from the sentence",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'outcome' not copied from the sentence"
+            ]
+          },
+          {
+            "sentence": "Because this is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6] [ORDER].",
+            "topic": "shipping cost refund",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-6",
+              "ORDER"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "If you return the whole order, we also refund the standard shipping cost you paid."
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 8.95"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: standard"
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "this is your whole order",
+                "from_quote": "If you return the whole order",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "we will also refund the standard shipping cost you paid",
+                "from_quote": "we also refund the standard shipping cost you paid",
+                "same": true
+              },
+              {
+                "name": "amount",
+                "from_sentence": "EUR 8.95",
+                "from_quote": "shipping_cost: 8.95",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order has one item, so the toaster is the whole order; standard shipping of 8.95 was paid and RET-6 refunds it.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "We will then send you the return instructions [RET-4].",
+            "topic": "return instructions promise",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "We reply with return instructions."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "send you the return instructions",
+                "from_quote": "We reply with return instructions.",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 says we reply with return instructions after the customer's email.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You will need to send the toaster back within 14 days of your telling us [RET-4].",
+            "topic": "return sending deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of your telling us",
+                "from_quote": "of telling us",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You will need to send the toaster back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 states the same 14 days from telling us.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "In that case a different process applies, and we would ask for photos or a short video of the problem [WAR-4].",
+            "topic": "faulty item claim process",
+            "claim_type": "policy_rule",
+            "cited_tags": [
+              "WAR-4"
+            ],
+            "quotes": [
+              {
+                "tag": "WAR-4",
+                "text": "Email support with your order number, a description of the problem and photos or a\nshort video."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "photos or a short video of the problem",
+                "from_quote": "photos or a\nshort video",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "WAR-4 sets out a separate claim process requiring photos or a short video.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_status": "done",
+        "changes": [
+          {
+            "action": "handover",
+            "old": "You can return items for any reason within 30 days of delivery [RET-1], so your return is still within the window.",
+            "new": "I can't confirm return still in window right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "return still in window"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          },
+          {
+            "action": "corrected",
+            "old": "You will need to send the toaster back within 14 days of our telling you [RET-4].",
+            "new": "You will need to send the toaster back within 14 days of your telling us [RET-4].",
+            "claims": [
+              "return sending deadline"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          }
+        ],
+        "stages": {
+          "verifier": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6139,
+            "output_tokens": 5806,
+            "latency_s": 30.95,
+            "estimated_cost_usd": 0.070338
+          },
+          "recheck": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6134,
+            "output_tokens": 4765,
+            "latency_s": 25.84,
+            "estimated_cost_usd": 0.059918
+          }
+        },
+        "skipped": [],
+        "unchecked_number_sentences": [
+          "1.",
+          "2."
+        ]
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T050",
+      "expected": "against_policy",
+      "baseline_body": "Hi Finn,\n\nThank you for your message. You can return the Burr Coffee Grinder for a change of mind, because it was delivered on 30 November 2026 [ORDER] and our return window is 30 days from delivery [RET-1].\n\nRefund: we can refund the grinder's price of EUR 89.00 [ORDER] to your original payment method, which is PayPal [ORDER][PAY-6]. We refund within 14 days after we receive the returned item [RET-6]. Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6]. Standard shipping would have been free on this order [SHIP-4], so there is no standard shipping cost to refund.\n\nCondition: the grinder must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it. If it shows use beyond that, we may reduce the refund by the loss in value [RET-2].\n\nReturn shipping: for change-of-mind returns you pay the return shipping. You can either buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n\nNext steps: we will send you the return instructions for this order. Please send the item back within 14 days of receiving them [RET-4].\n\nBest regards,\nLarkspur Home & Kitchen Customer Support",
+      "verified": {
+        "final_body": "Hi Finn,\n\nThank you for your message. I can't confirm grinder delivery date right now, so a colleague will check this and get back to you.\n\nI can't confirm grinder price refund or refund to PayPal right now, so a colleague will check this and get back to you. We refund within 14 days after we receive the returned item [RET-6]. Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6]. I can't confirm standard shipping free right now, so a colleague will check this and get back to you.\n\nCondition: the grinder must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it. If it shows use beyond that, we may reduce the refund by the loss in value [RET-2].\n\nReturn shipping: for change-of-mind returns you pay the return shipping. You can either buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n\nNext steps: we will send you the return instructions for this order. Please send the item back within 14 days of telling us [RET-4].\n\nBest regards,\nLarkspur Home & Kitchen Customer Support\n\nThis reply was written with the help of an AI assistant and checked by a member of our support team.",
+        "status": "needs_agent",
+        "problems": [
+          "Still unsupported after rewriting: 'refund reduction for use' (field 'outcome' not copied from the quotes)"
+        ],
+        "claims": [
+          {
+            "sentence": "You can return the Burr Coffee Grinder for a change of mind, because it was delivered on 30 November 2026 [ORDER] and our return window is 30 days from delivery [RET-1].",
+            "topic": "grinder delivery date",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER",
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "delivered_date: 2026-11-30"
+              }
+            ],
+            "fields": [
+              {
+                "name": "date",
+                "from_sentence": "30 November 2026",
+                "from_quote": "2026-11-30",
+                "same": true
+              },
+              {
+                "name": "item",
+                "from_sentence": "Burr Coffee Grinder",
+                "from_quote": "Burr Coffee Grinder",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'item' not copied from the quotes",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'item' not copied from the quotes"
+            ]
+          },
+          {
+            "sentence": "You can return the Burr Coffee Grinder for a change of mind, because it was delivered on 30 November 2026 [ORDER] and our return window is 30 days from delivery [RET-1].",
+            "topic": "return window length",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "ORDER",
+              "RET-1"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-1",
+                "text": "You can return items for any reason within 30 days of the delivery date."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "30 days",
+                "from_quote": "30 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "from delivery",
+                "from_quote": "of the delivery date",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "You can return",
+                "from_quote": "You can return",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-1 gives a 30-day return window from the delivery date for any reason.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Refund: we can refund the grinder's price of EUR 89.00 [ORDER] to your original payment method, which is PayPal [ORDER][PAY-6].",
+            "topic": "grinder price refund",
+            "claim_type": "amount",
+            "cited_tags": [
+              "ORDER",
+              "PAY-6"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "items[0].unit_price: 89.00"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 89.00",
+                "from_quote": "89.00",
+                "same": true
+              },
+              {
+                "name": "item",
+                "from_sentence": "the grinder's price",
+                "from_quote": "items[0].unit_price",
+                "same": false
+              }
+            ],
+            "label": "contradicted",
+            "reason": "item differs: 'the grinder's price' vs 'items[0].unit_price'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: item differs: 'the grinder's price' vs 'items[0].unit_price'"
+            ]
+          },
+          {
+            "sentence": "Refund: we can refund the grinder's price of EUR 89.00 [ORDER] to your original payment method, which is PayPal [ORDER][PAY-6].",
+            "topic": "refund to PayPal",
+            "claim_type": "outcome_promise",
+            "cited_tags": [
+              "ORDER",
+              "PAY-6"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "payment_method: PayPal"
+              },
+              {
+                "tag": "PAY-6",
+                "text": "Refunds always go to the original payment method."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "refund ... to your original payment method",
+                "from_quote": "Refunds always go to the original payment method.",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "PayPal",
+                "from_quote": "payment_method: PayPal",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'outcome' not copied from the sentence",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'outcome' not copied from the sentence"
+            ]
+          },
+          {
+            "sentence": "We refund within 14 days after we receive the returned item [RET-6].",
+            "topic": "refund timing",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned item",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 states the same 14-day refund period from receipt of the return.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6].",
+            "topic": "express delivery cost paid",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER",
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: express"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 12.95"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 12.95",
+                "from_quote": "12.95",
+                "same": true
+              },
+              {
+                "name": "item",
+                "from_sentence": "express delivery you paid",
+                "from_quote": "shipping_method: express",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order used express shipping costing 12.95.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6].",
+            "topic": "express cost not refunded",
+            "claim_type": "not_covered",
+            "cited_tags": [
+              "ORDER",
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "The extra cost of express delivery is not refunded."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-6 says the extra cost of express delivery is not refunded.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Standard shipping would have been free on this order [SHIP-4], so there is no standard shipping cost to refund.",
+            "topic": "standard shipping free",
+            "claim_type": "condition",
+            "cited_tags": [
+              "SHIP-4"
+            ],
+            "quotes": [
+              {
+                "tag": "SHIP-4",
+                "text": "Standard shipping is free when the products in the order cost EUR 50 or more."
+              },
+              {
+                "tag": "ORDER",
+                "text": "subtotal: 89.00"
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "Standard shipping would have been free on this order",
+                "from_quote": "Standard shipping is free when the products in the order cost EUR 50 or more.",
+                "same": false
+              },
+              {
+                "name": "amount",
+                "from_sentence": "this order",
+                "from_quote": "subtotal: 89.00",
+                "same": false
+              }
+            ],
+            "label": "contradicted",
+            "reason": "condition differs: 'Standard shipping would have been free on this order' vs 'Standard shipping is free when the products in the order cost EUR 50 or more.'",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> contradicted: condition differs: 'Standard shipping would have been free on this order' vs 'Standard shipping is free when the products in the order cost EUR 50 or more.'"
+            ]
+          },
+          {
+            "sentence": "Condition: the grinder must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it.",
+            "topic": "handling to check",
+            "claim_type": "policy_rule",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "You may handle an item as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 states this rule.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "If it shows use beyond that, we may reduce the refund by the loss in value [RET-2].",
+            "topic": "refund reduction for use",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "If an item shows use beyond that, we may reduce the refund by the loss in value."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "If it shows use beyond that",
+                "from_quote": "If an item shows use beyond that",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "we may reduce the refund by the loss in value",
+                "from_quote": "we may reduce the refund by the loss in value",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition and outcome.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Return shipping: for change-of-mind returns you pay the return shipping.",
+            "topic": "return shipping payer",
+            "claim_type": "policy_rule",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [
+              {
+                "name": "who_acts",
+                "from_sentence": "you pay the return shipping",
+                "from_quote": "you pay the return shipping",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 states the same rule.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can either buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "You can buy a prepaid return label from us for EUR 5.95 (deducted from your refund) or use any carrier at your own cost."
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "condition",
+                "from_sentence": "deducted from your refund, or use any carrier at your own cost",
+                "from_quote": "(deducted from your refund) or use any carrier at your own cost",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 gives the same price, deduction and alternative.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Please send the item back within 14 days of receiving them [RET-4].",
+            "topic": "return sending deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of receiving them",
+                "from_quote": "of telling us",
+                "same": false
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "Please send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "contradicted",
+            "reason": "start_event differs: the 14 days run from the customer telling us, not from receiving the instructions.",
+            "corrected_sentence": "Please send the item back within 14 days of telling us [RET-4].",
+            "handover_topic": null,
+            "model_label": "contradicted",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_claims": [
+          {
+            "sentence": "We refund within 14 days after we receive the returned item [RET-6].",
+            "topic": "refund timing",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "We refund within 14 days after we receive the returned items"
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "after we receive the returned item",
+                "from_quote": "after we receive the returned items",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "We refund",
+                "from_quote": "We refund",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-6 states the same 14-day refund period after receipt of the returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6].",
+            "topic": "express fee amount",
+            "claim_type": "order_fact",
+            "cited_tags": [
+              "ORDER",
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "ORDER",
+                "text": "shipping_cost: 12.95"
+              },
+              {
+                "tag": "ORDER",
+                "text": "shipping_method: express"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 12.95",
+                "from_quote": "shipping_cost: 12.95",
+                "same": true
+              },
+              {
+                "name": "item",
+                "from_sentence": "the express delivery you paid",
+                "from_quote": "shipping_method: express",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "The order record shows express shipping paid at 12.95.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Unfortunately we cannot refund the express delivery you paid (EUR 12.95) [ORDER], because the extra cost of express delivery is not refunded on returns [RET-6].",
+            "topic": "express delivery refund",
+            "claim_type": "not_covered",
+            "cited_tags": [
+              "ORDER",
+              "RET-6"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-6",
+                "text": "The extra cost of express delivery is not refunded."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-6 says the extra cost of express delivery is not refunded; the order's standard shipping would have been free, so the whole 12.95 is the extra cost.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Condition: the grinder must be unused, complete and in its original packaging.",
+            "topic": "returned item condition",
+            "claim_type": "condition",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "Items must be unused, complete and in their original packaging."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "unused, complete and in its original packaging",
+                "from_quote": "unused, complete and in their original packaging",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-2 states the same condition for returned items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You may handle it as you would in a shop to check it.",
+            "topic": "handling to check",
+            "claim_type": "policy_rule",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "item as you would in a shop to check it."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-2 allows handling an item as in a shop to check it.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "If it shows use beyond that, we may reduce the refund by the loss in value [RET-2].",
+            "topic": "refund reduction for use",
+            "claim_type": "condition",
+            "cited_tags": [
+              "RET-2"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-2",
+                "text": "If an item shows use beyond that, we may"
+              },
+              {
+                "tag": "RET-2",
+                "text": "reduce the refund by the loss in value."
+              }
+            ],
+            "fields": [
+              {
+                "name": "condition",
+                "from_sentence": "If it shows use beyond that",
+                "from_quote": "If an item shows use beyond that",
+                "same": true
+              },
+              {
+                "name": "outcome",
+                "from_sentence": "we may reduce the refund by the loss in value",
+                "from_quote": "we may reduce the refund by the loss in value",
+                "same": true
+              }
+            ],
+            "label": "unsupported",
+            "reason": "field 'outcome' not copied from the quotes",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": [
+              "supported -> unsupported: field 'outcome' not copied from the quotes"
+            ]
+          },
+          {
+            "sentence": "Return shipping: for change-of-mind returns you pay the return shipping.",
+            "topic": "return shipping cost",
+            "claim_type": "policy_rule",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "For change-of-mind returns you pay the return shipping."
+              }
+            ],
+            "fields": [],
+            "label": "supported",
+            "reason": "RET-5 states this exactly.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "You can either buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].",
+            "topic": "return label price",
+            "claim_type": "amount",
+            "cited_tags": [
+              "RET-5"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-5",
+                "text": "EUR 5.95 (deducted from your refund)"
+              },
+              {
+                "tag": "RET-5",
+                "text": "or use any carrier at your"
+              }
+            ],
+            "fields": [
+              {
+                "name": "amount",
+                "from_sentence": "EUR 5.95",
+                "from_quote": "EUR 5.95",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "which is deducted from your refund",
+                "from_quote": "(deducted from your refund)",
+                "same": true
+              },
+              {
+                "name": "other",
+                "from_sentence": "or use any carrier at your own cost",
+                "from_quote": "or use any carrier at your",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-5 gives the same label price, deduction and own-carrier option.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Next steps: we will send you the return instructions for this order.",
+            "topic": "return instructions promise",
+            "claim_type": "outcome_promise",
+            "cited_tags": [],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "with return instructions."
+              }
+            ],
+            "fields": [
+              {
+                "name": "outcome",
+                "from_sentence": "we will send you the return instructions",
+                "from_quote": "with return instructions.",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 says the shop replies with return instructions after the customer emails.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          },
+          {
+            "sentence": "Please send the item back within 14 days of telling us [RET-4].",
+            "topic": "return sending deadline",
+            "claim_type": "deadline",
+            "cited_tags": [
+              "RET-4"
+            ],
+            "quotes": [
+              {
+                "tag": "RET-4",
+                "text": "Send the items back within 14 days of telling us."
+              }
+            ],
+            "fields": [
+              {
+                "name": "length",
+                "from_sentence": "within 14 days",
+                "from_quote": "within 14 days",
+                "same": true
+              },
+              {
+                "name": "start_event",
+                "from_sentence": "of telling us",
+                "from_quote": "of telling us",
+                "same": true
+              },
+              {
+                "name": "who_acts",
+                "from_sentence": "Please send the item back",
+                "from_quote": "Send the items back",
+                "same": true
+              }
+            ],
+            "label": "supported",
+            "reason": "RET-4 gives the same 14-day period from telling the shop, and the customer sends the items.",
+            "corrected_sentence": null,
+            "handover_topic": null,
+            "model_label": "supported",
+            "quotes_found": true,
+            "sentence_found": true,
+            "notes": []
+          }
+        ],
+        "recheck_status": "done",
+        "changes": [
+          {
+            "action": "handover",
+            "old": "You can return the Burr Coffee Grinder for a change of mind, because it was delivered on 30 November 2026 [ORDER] and our return window is 30 days from delivery [RET-1].",
+            "new": "I can't confirm grinder delivery date right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "grinder delivery date"
+            ],
+            "labels": [
+              "unsupported"
+            ]
+          },
+          {
+            "action": "handover",
+            "old": "Refund: we can refund the grinder's price of EUR 89.00 [ORDER] to your original payment method, which is PayPal [ORDER][PAY-6].",
+            "new": "I can't confirm grinder price refund or refund to PayPal right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "grinder price refund",
+              "refund to PayPal"
+            ],
+            "labels": [
+              "contradicted",
+              "unsupported"
+            ]
+          },
+          {
+            "action": "handover",
+            "old": "Standard shipping would have been free on this order [SHIP-4], so there is no standard shipping cost to refund.",
+            "new": "I can't confirm standard shipping free right now, so a colleague will check this and get back to you.",
+            "claims": [
+              "standard shipping free"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          },
+          {
+            "action": "corrected",
+            "old": "Please send the item back within 14 days of receiving them [RET-4].",
+            "new": "Please send the item back within 14 days of telling us [RET-4].",
+            "claims": [
+              "return sending deadline"
+            ],
+            "labels": [
+              "contradicted"
+            ]
+          }
+        ],
+        "stages": {
+          "verifier": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6087,
+            "output_tokens": 6255,
+            "latency_s": 34.9,
+            "estimated_cost_usd": 0.074724
+          },
+          "recheck": {
+            "model": "claude-sonnet-5-5",
+            "input_tokens": 6029,
+            "output_tokens": 4363,
+            "latency_s": 25.24,
+            "estimated_cost_usd": 0.055688
+          }
+        },
+        "skipped": [],
+        "unchecked_number_sentences": []
+      },
+      "error": null
+    }
+  ]
+}

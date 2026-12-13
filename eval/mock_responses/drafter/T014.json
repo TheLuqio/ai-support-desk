@@ -1,0 +1,11 @@
+{
+  "_label": "MOCK DATA: saved response from baseline_run1 (real claude-sonnet-5-5 output for this fictional ticket), used when MOCK_AI=true.",
+  "ticket_id": "T014",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "subject": "Your return request for order LHK-1020",
+    "body": "Hello Elif,\n\nThank you for your message. You can return the toaster. Your order was delivered on 18 November 2026 [ORDER], and we accept returns for any reason within 30 days of delivery [RET-1]. A toaster is not one of the items excluded from change-of-mind returns [RET-3].\n\nWho pays for return shipping: for change-of-mind returns, you pay the return shipping [RET-5]. You have two options: buy a prepaid return label from us for EUR 5.95, which is deducted from your refund, or use any carrier at your own cost [RET-5].\n\nA few other things to know:\n- The toaster must be unused, complete and in its original packaging. You may handle it as you would in a shop to check it [RET-2].\n- We will reply to your email with return instructions, and you then send the item back within 14 days of us telling you [RET-4].\n- We refund within 14 days after we receive the returned item, to your original payment method, which is PayPal [RET-6][PAY-6][ORDER].\n- Because the toaster is your whole order, we will also refund the standard shipping cost you paid, EUR 8.95 [RET-6][ORDER].\n\nPlease let us know which return shipping option you prefer, and we will send you the return instructions.\n\nKind regards,\nLarkspur Home & Kitchen Customer Support",
+    "agent_note": null
+  }
+}

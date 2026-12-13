@@ -1,0 +1,135 @@
+{
+  "_label": "MOCK DATA: fixed sample response, not real model output (verifier, fictional ticket, used when MOCK_AI=true).",
+  "model": "claude-haiku-5-5",
+  "stop_reason": "end_turn",
+  "output": {
+    "claims": [
+      {
+        "sentence": "Your order was dispatched with DHL on 6 November 2026 [ORDER], which is more than 10 working days ago.",
+        "topic": "dispatch date",
+        "claim_type": "order_fact",
+        "cited_tags": [
+          "ORDER"
+        ],
+        "quotes": [
+          {
+            "tag": "ORDER",
+            "text": "carrier: DHL"
+          },
+          {
+            "tag": "ORDER",
+            "text": "shipped_date: 2026-11-06"
+          },
+          {
+            "tag": "ORDER",
+            "text": "working_days_since_dispatch (computed): 21"
+          },
+          {
+            "tag": "SHIP-7",
+            "text": "If your parcel has not arrived 10 working days after dispatch, contact us with your order number."
+          }
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "from_sentence": "6 November 2026",
+            "from_quote": "2026-11-06",
+            "same": true
+          },
+          {
+            "name": "item",
+            "from_sentence": "DHL",
+            "from_quote": "DHL",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "When a parcel has not arrived 10 working days after dispatch, we open an investigation with the carrier.",
+        "topic": "investigation trigger",
+        "claim_type": "condition",
+        "cited_tags": [],
+        "quotes": [
+          {
+            "tag": "SHIP-7",
+            "text": "If your parcel has not arrived 10 working days after dispatch, contact us with your order number."
+          }
+        ],
+        "fields": [
+          {
+            "name": "condition",
+            "from_sentence": "10 working days after dispatch",
+            "from_quote": "10 working days after dispatch",
+            "same": true
+          },
+          {
+            "name": "who_acts",
+            "from_sentence": "we open an investigation",
+            "from_quote": null,
+            "same": false
+          }
+        ],
+        "label": "unsupported",
+        "reason": "No source says the investigation starts without the customer contacting us.",
+        "corrected_sentence": null,
+        "handover_topic": "when the investigation with the carrier starts"
+      },
+      {
+        "sentence": "This takes up to 5 working days [SHIP-7].",
+        "topic": "investigation length",
+        "claim_type": "deadline",
+        "cited_tags": [
+          "SHIP-7"
+        ],
+        "quotes": [
+          {
+            "tag": "SHIP-7",
+            "text": "We open an investigation with the carrier, which takes up to 5 working days"
+          }
+        ],
+        "fields": [
+          {
+            "name": "length",
+            "from_sentence": "up to 5 working days",
+            "from_quote": "up to 5 working days",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      },
+      {
+        "sentence": "If DHL confirms the parcel is lost, you can choose between a free replacement and a full refund, including shipping costs [SHIP-7].",
+        "topic": "lost parcel outcome",
+        "claim_type": "outcome_promise",
+        "cited_tags": [
+          "SHIP-7"
+        ],
+        "quotes": [
+          {
+            "tag": "SHIP-7",
+            "text": "If the carrier confirms the parcel is lost, you choose between a free replacement and a full refund (including shipping costs)."
+          }
+        ],
+        "fields": [
+          {
+            "name": "outcome",
+            "from_sentence": "a free replacement and a full refund, including shipping costs",
+            "from_quote": "a free replacement and a full refund (including shipping costs)",
+            "same": true
+          }
+        ],
+        "label": "supported",
+        "reason": "The quotes state the same.",
+        "corrected_sentence": null,
+        "handover_topic": null
+      }
+    ]
+  }
+}

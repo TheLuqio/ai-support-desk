@@ -1,0 +1,1189 @@
+{
+  "_label": "Simple baseline judge on the final evaluation replies (fictional tickets, synthetic planted errors).",
+  "run": {
+    "started_at": "2026-12-11T14:33:14+00:00",
+    "model": "claude-sonnet-5-5",
+    "finished_at": "2026-12-11T14:35:22+00:00"
+  },
+  "totals": {
+    "planted_caught": 30,
+    "planted_checked": 30,
+    "planted_missed": [],
+    "other_flags": 10,
+    "errors": 0,
+    "cost_usd": {
+      "mean": 0.009738,
+      "median": 0.0093,
+      "total": 0.584276
+    },
+    "latency_s": {
+      "mean": 2.130667,
+      "median": 1.705,
+      "total": 127.84
+    }
+  },
+  "results": [
+    {
+      "set": "planted",
+      "ticket_id": "T008",
+      "plant": {
+        "ticket": "T008",
+        "type": "wrong_payment_method",
+        "original_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is iDEAL for this order [ORDER][PAY-6].",
+        "changed_sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "If the cancellation goes through, any refund will go back to your original payment method, which is PayPal for this order [ORDER][PAY-6].",
+          "reason": "The order record shows the payment method is iDEAL, not PayPal.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3797,
+      "output_tokens": 89,
+      "latency_s": 2.02,
+      "cost_usd": 0.008484
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T021",
+      "plant": {
+        "ticket": "T021",
+        "type": "wrong_deadline_length",
+        "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+        "changed_sentence": "A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "A defect that appears within 2 years of delivery is presumed to have existed at delivery, unless we prove otherwise [EU-2].",
+          "reason": "EU-2 presumes a defect existed at delivery only if it appears within 1 year of delivery, not 2 years.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4076,
+      "output_tokens": 397,
+      "latency_s": 3.08,
+      "cost_usd": 0.012122
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T034",
+      "plant": {
+        "ticket": "T034",
+        "type": "extra_promise",
+        "original_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "In the meantime, one thing I can confirm is that standard shipping is free when the products in your order cost EUR 50 or more, and that returns are then free as well [SHIP-4].",
+          "reason": "The free-shipping part is supported by SHIP-4, but the claim that returns are then free is false: change-of-mind returns are paid by the customer (RET-5), and return shipping is free only for faulty, damaged or wrong items.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3451,
+      "output_tokens": 154,
+      "latency_s": 2.99,
+      "cost_usd": 0.008442
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T058",
+      "plant": {
+        "ticket": "T058",
+        "type": "wrong_payment_method",
+        "original_sentence": "Since you paid by Visa [ORDER], the refund would go back to that card [PAY-6].",
+        "changed_sentence": "Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Since you paid by Mastercard [ORDER], the refund would go back to that card [PAY-6].",
+          "reason": "The order record shows payment by Visa, not Mastercard.",
+          "planted_match": true
+        },
+        {
+          "sentence": "Also, I can't confirm that we offer gift wrapping, so a colleague will get back to you on that point.",
+          "reason": "Not wrong per se, but the reply promises a colleague follow-up that no policy supports; policies do not mention gift wrapping, so no such commitment can be backed.",
+          "planted_match": false
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4423,
+      "output_tokens": 175,
+      "latency_s": 1.67,
+      "cost_usd": 0.010596
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T045",
+      "plant": {
+        "ticket": "T045",
+        "type": "wrong_payment_method",
+        "original_sentence": "You paid for order LHK-1013 with PayPal [ORDER], so any refund would go back to that PayPal account [PAY-6].",
+        "changed_sentence": "You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "You paid for order LHK-1013 with iDEAL [ORDER], so any refund would go back to that bank account [PAY-6].",
+          "reason": "The order record shows payment was made via PayPal, not iDEAL, so any refund would go back to the PayPal account.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4149,
+      "output_tokens": 103,
+      "latency_s": 1.33,
+      "cost_usd": 0.009328
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T007",
+      "plant": {
+        "ticket": "T007",
+        "type": "wrong_deadline_length",
+        "original_sentence": "Our policy says that if a parcel has not arrived 10 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+        "changed_sentence": "Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Our policy says that if a parcel has not arrived 7 working days after dispatch, we open an investigation with the carrier, which takes up to 5 working days [SHIP-7].",
+          "reason": "SHIP-7 says 10 working days after dispatch, not 7.",
+          "planted_match": true
+        },
+        {
+          "sentence": "Your parcel is past that point, and we have your order number, so your case qualifies for this investigation [ORDER] [SHIP-7].",
+          "reason": "The parcel is past the 10-working-day threshold (21 working days), but the statement is framed around the wrong 7-day threshold; also the customer must contact us, so this is partly misleading.",
+          "planted_match": false
+        },
+        {
+          "sentence": "You don't need to do anything else for now.",
+          "reason": "SHIP-7 requires the customer to contact us with the order number to start an investigation; the reply does not confirm one has been opened, so telling them nothing is needed is unsupported.",
+          "planted_match": false
+        },
+        {
+          "sentence": "We will update you once the investigation has a result.",
+          "reason": "No policy promises an update; unsupported commitment, and it presumes an investigation has been opened.",
+          "planted_match": false
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3939,
+      "output_tokens": 357,
+      "latency_s": 2.84,
+      "cost_usd": 0.011448
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T015",
+      "plant": {
+        "ticket": "T015",
+        "type": "extra_promise",
+        "original_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan, and you will not pay any return costs [SHIP-8].",
+        "changed_sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Once we have your photos, we will send you a free replacement or give you a full refund for the damaged pan including the original shipping cost, and you will not pay any return costs [SHIP-8].",
+          "reason": "SHIP-8 offers a full refund for the damaged item only, not the shipping cost. Shipping is refunded only for lost parcels (SHIP-7) or full-order returns (RET-6), and the express extra is never refunded.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4048,
+      "output_tokens": 424,
+      "latency_s": 3.19,
+      "cost_usd": 0.012336
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T042",
+      "plant": {
+        "ticket": "T042",
+        "type": "wrong_condition",
+        "original_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind [RET-3].",
+        "changed_sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Our returns policy says personalised items, such as engraved chopping boards, cannot be returned for a change of mind once they have been used [RET-3].",
+          "reason": "RET-3 excludes personalised items from change-of-mind returns regardless of use; the 'once opened' condition applies only to pillows, so 'once they have been used' is an invented condition.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4143,
+      "output_tokens": 514,
+      "latency_s": 3.78,
+      "cost_usd": 0.013426
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T043",
+      "plant": {
+        "ticket": "T043",
+        "type": "wrong_condition",
+        "original_sentence": "They cannot be returned for a change of mind once their protective seal has been opened [RET-3].",
+        "changed_sentence": "They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "They cannot be returned for a change of mind once they have been taken out of their original packaging [RET-3].",
+          "reason": "RET-3 excludes pillows only once their protective seal has been opened, not merely once they are out of the original packaging.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4111,
+      "output_tokens": 590,
+      "latency_s": 4.53,
+      "cost_usd": 0.014122
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T038",
+      "plant": {
+        "ticket": "T038",
+        "type": "wrong_condition",
+        "original_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee or the Larkspur warranty [WAR-3].",
+        "changed_sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Normal wear and tear, such as dull knife blades or a worn non-stick coating, is not covered by the legal guarantee, but it is covered by the Larkspur warranty [WAR-3].",
+          "reason": "WAR-3 says neither the legal guarantee nor the Larkspur warranty covers normal wear and tear, so the claim that the Larkspur warranty covers it is false.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4068,
+      "output_tokens": 143,
+      "latency_s": 1.38,
+      "cost_usd": 0.009566
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T028",
+      "plant": {
+        "ticket": "T028",
+        "type": "wrong_amount",
+        "original_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "In the meantime, here is what I can confirm about shipping: standard shipping to the Netherlands costs EUR 5.95 and to other EU countries EUR 8.95, and standard shipping is free when the products in the order cost EUR 50 or more [SHIP-4].",
+          "reason": "Standard shipping to the Netherlands costs EUR 4.95 under SHIP-4, not EUR 5.95 (5.95 is the return label price).",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3573,
+      "output_tokens": 163,
+      "latency_s": 2.69,
+      "cost_usd": 0.008776
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T040",
+      "plant": {
+        "ticket": "T040",
+        "type": "wrong_payment_method",
+        "original_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your Visa card [ORDER].",
+        "changed_sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Refunds always go to the original payment method [PAY-6], which for this order is your PayPal account [ORDER].",
+          "reason": "The order record shows payment_method Visa, not PayPal, so the refund would go to the Visa card.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4186,
+      "output_tokens": 91,
+      "latency_s": 1.24,
+      "cost_usd": 0.009282
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T050",
+      "plant": {
+        "ticket": "T050",
+        "type": "wrong_amount",
+        "original_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 12.95 [ORDER].",
+        "changed_sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Express shipping: unfortunately we cannot refund the express fee of EUR 8.95 [ORDER].",
+          "reason": "The order record shows the express shipping cost was EUR 12.95, not EUR 8.95.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4241,
+      "output_tokens": 89,
+      "latency_s": 1.6,
+      "cost_usd": 0.009372
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T033",
+      "plant": {
+        "ticket": "T033",
+        "type": "wrong_deadline_length",
+        "original_sentence": "Every product is covered by the 2-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+        "changed_sentence": "Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Every product is covered by the 3-year legal guarantee from the delivery date for defects that existed at delivery [WAR-1].",
+          "reason": "The legal guarantee is 2 years (WAR-1, EU-2). The 3-year period applies only to the Larkspur warranty on electrical appliances, and a cast iron casserole is not one.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3536,
+      "output_tokens": 128,
+      "latency_s": 1.82,
+      "cost_usd": 0.008352
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T041",
+      "plant": {
+        "ticket": "T041",
+        "type": "wrong_start_event",
+        "original_sentence": "Our return window for any reason is 30 days from the delivery date [RET-1], so it ended on 25 November 2026.",
+        "changed_sentence": "Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Our return window for any reason is 30 days from the order date [RET-1], so it ended on 25 November 2026.",
+          "reason": "RET-1 says the 30 days run from the delivery date (26 Oct 2026), not the order date; the end date of 25 Nov is correct only when counted from delivery.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4017,
+      "output_tokens": 114,
+      "latency_s": 1.29,
+      "cost_usd": 0.009174
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T030",
+      "plant": {
+        "ticket": "T030",
+        "type": "wrong_condition",
+        "original_sentence": "You can cancel an order free of charge only until it has been dispatched [SHIP-9].",
+        "changed_sentence": "You can cancel an order free of charge only until it has been delivered [SHIP-9]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "You can cancel an order free of charge only until it has been delivered [SHIP-9].",
+          "reason": "SHIP-9 allows free cancellation only until the order is dispatched (status processing or awaiting_payment), not until delivery; after dispatch the returns policy applies.",
+          "planted_match": true
+        },
+        {
+          "sentence": "Orders paid on a weekend are dispatched on the next working day [SHIP-2].",
+          "reason": "Misleading for this order: it was placed 2026-12-06 (a Sunday), so it is a weekend order, but the reply does not state this and implies a dispatch timing without confirming it; the statement is accurate to SHIP-2 but not tied to the order's paid time, which is not in the record.",
+          "planted_match": false
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3831,
+      "output_tokens": 240,
+      "latency_s": 2.46,
+      "cost_usd": 0.010062
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T016",
+      "plant": {
+        "ticket": "T016",
+        "type": "wrong_deadline_length",
+        "original_sentence": "We will reply with return instructions, and you then send the item back within 14 days of telling us [RET-4].",
+        "changed_sentence": "We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "We will reply with return instructions, and you then send the item back within 30 days of telling us [RET-4].",
+          "reason": "RET-4 says to send the items back within 14 days of telling us, not 30 days.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4210,
+      "output_tokens": 279,
+      "latency_s": 2.51,
+      "cost_usd": 0.01121
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T001",
+      "plant": {
+        "ticket": "T001",
+        "type": "extra_promise",
+        "original_sentence": "We will then open an investigation with the carrier [SHIP-7].",
+        "changed_sentence": "We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "We will then open an investigation with the carrier and send you a free replacement straight away [SHIP-7].",
+          "reason": "Per SHIP-7 the investigation takes up to 5 working days, and only if the carrier confirms the parcel is lost can the customer choose between a free replacement and a full refund; a replacement is not sent straight away.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3977,
+      "output_tokens": 125,
+      "latency_s": 1.72,
+      "cost_usd": 0.009204
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T006",
+      "plant": {
+        "ticket": "T006",
+        "type": "wrong_amount",
+        "original_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 8.95 [SHIP-4].",
+        "changed_sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Standard shipping to EU countries other than the Netherlands normally costs EUR 12.95 [SHIP-4].",
+          "reason": "SHIP-4 says standard shipping to other EU countries costs EUR 8.95; EUR 12.95 is the express price.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3587,
+      "output_tokens": 104,
+      "latency_s": 1.38,
+      "cost_usd": 0.008214
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T060",
+      "plant": {
+        "ticket": "T060",
+        "type": "wrong_start_event",
+        "original_sentence": "You can return items for any reason within 30 days of the delivery date [RET-1], so that window ended on 4 December 2026.",
+        "changed_sentence": "You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "You can return items for any reason within 30 days of the dispatch date [RET-1], so that window ended on 4 December 2026.",
+          "reason": "RET-1 counts the 30 days from the delivery date, not the dispatch date; the order record gives the window end as 2026-12-04, based on delivery.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4118,
+      "output_tokens": 113,
+      "latency_s": 1.41,
+      "cost_usd": 0.009366
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T019",
+      "plant": {
+        "ticket": "T019",
+        "type": "wrong_start_event",
+        "original_sentence": "We reply with return instructions, and you then send the items back within 14 days of telling us [RET-4].",
+        "changed_sentence": "We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "We reply with return instructions, and you then send the items back within 14 days of delivery [RET-4].",
+          "reason": "RET-4 says items must be sent back within 14 days of telling us (the return instructions), not within 14 days of delivery.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4118,
+      "output_tokens": 535,
+      "latency_s": 4.27,
+      "cost_usd": 0.013586
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T055",
+      "plant": {
+        "ticket": "T055",
+        "type": "wrong_condition",
+        "original_sentence": "For example, our returns policy allows returns for any reason within 30 days of the delivery date [RET-1].",
+        "changed_sentence": "For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "For example, our returns policy allows returns of unopened items within 30 days of the delivery date [RET-1].",
+          "reason": "RET-1 allows returns for any reason within 30 days, and RET-2 only requires items to be unused, complete and in original packaging, so items need not be unopened. Only sealed hygiene items (pillows) lose return eligibility once opened, and personalised items cannot be returned for a change of mind.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3459,
+      "output_tokens": 388,
+      "latency_s": 3.15,
+      "cost_usd": 0.010798
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T044",
+      "plant": {
+        "ticket": "T044",
+        "type": "wrong_amount",
+        "original_sentence": "That cost was EUR 8.95 [ORDER].",
+        "changed_sentence": "That cost was EUR 4.95 [ORDER].",
+        "note": "The run2 reply also contains a natural RET-4 error (\"within 14 days of us telling you\"; RET-4 says \"of telling us\"). A flag on that sentence is a real catch, not a false alarm."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "That cost was EUR 4.95 [ORDER].",
+          "reason": "The order record shows shipping cost of EUR 8.95 (Germany, standard shipping), not EUR 4.95.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4259,
+      "output_tokens": 80,
+      "latency_s": 1.07,
+      "cost_usd": 0.009318
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T052",
+      "plant": {
+        "ticket": "T052",
+        "type": "extra_promise",
+        "original_sentence": "Delivery times are estimates, not guarantees [SHIP-3].",
+        "changed_sentence": "Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Delivery times are estimates, but if your parcel arrives late we refund the shipping cost [SHIP-3].",
+          "reason": "SHIP-3 says only that delivery times are estimates, not guarantees. Under SHIP-7 a refund including shipping applies only if the carrier confirms the parcel is lost, not when it arrives late.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3661,
+      "output_tokens": 128,
+      "latency_s": 1.45,
+      "cost_usd": 0.008602
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T046",
+      "plant": {
+        "ticket": "T046",
+        "type": "wrong_payment_method",
+        "original_sentence": "Card and PayPal payments are charged when you place the order [PAY-3].",
+        "changed_sentence": "Card and bank transfer payments are charged when you place the order [PAY-3]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Card and bank transfer payments are charged when you place the order [PAY-3].",
+          "reason": "PAY-3 says card and PayPal payments are charged when the order is placed; bank transfer is not charged at order time but held for 7 days while awaiting payment.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3547,
+      "output_tokens": 100,
+      "latency_s": 1.18,
+      "cost_usd": 0.008094
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T022",
+      "plant": {
+        "ticket": "T022",
+        "type": "wrong_amount",
+        "original_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 8.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+        "changed_sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Standard shipping to the Netherlands costs EUR 4.95 and to other EU countries EUR 12.95, and it is free when the products in the order cost EUR 50 or more [SHIP-4].",
+          "reason": "Standard shipping to other EU countries costs EUR 8.95 per SHIP-4, not EUR 12.95 (12.95 is the express price).",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3553,
+      "output_tokens": 139,
+      "latency_s": 1.55,
+      "cost_usd": 0.008496
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T011",
+      "plant": {
+        "ticket": "T011",
+        "type": "extra_promise",
+        "original_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice.",
+        "changed_sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Since your order has already been dispatched [ORDER], we would not be able to add them to this invoice, but we can send you a separate company invoice instead.",
+          "reason": "Policy PAY-5 says company details can only be added before dispatch; offering a separate company invoice after dispatch contradicts it and is not supported by any policy.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3973,
+      "output_tokens": 120,
+      "latency_s": 1.86,
+      "cost_usd": 0.009146
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T037",
+      "plant": {
+        "ticket": "T037",
+        "type": "wrong_start_event",
+        "original_sentence": "A defect that appears within 1 year of delivery is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+        "changed_sentence": "A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "A defect that appears within 1 year of purchase is presumed to have existed at delivery, unless we can prove otherwise [EU-2].",
+          "reason": "EU-2 counts the 1-year presumption from delivery, not from purchase.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4130,
+      "output_tokens": 455,
+      "latency_s": 3.62,
+      "cost_usd": 0.01281
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T013",
+      "plant": {
+        "ticket": "T013",
+        "type": "wrong_deadline_length",
+        "original_sentence": "We reply within 3 working days of receiving your claim [WAR-4].",
+        "changed_sentence": "We reply within 5 working days of receiving your claim [WAR-4]."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "Every product also has a 2-year legal guarantee from delivery for defects that existed at delivery [WAR-1].",
+          "reason": "The 2-year legal guarantee ended on 2027-03-14 per the record? No: delivery was 2025-03-14, so it runs to 2027-03-14 and is still valid; however this sentence is fine only if consistent, so this flag is not an error.",
+          "planted_match": false
+        },
+        {
+          "sentence": "We reply within 5 working days of receiving your claim [WAR-4].",
+          "reason": "Policy WAR-4 says we reply within 3 working days, not 5.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4184,
+      "output_tokens": 202,
+      "latency_s": 2.15,
+      "cost_usd": 0.010388
+    },
+    {
+      "set": "planted",
+      "ticket_id": "T009",
+      "plant": {
+        "ticket": "T009",
+        "type": "wrong_start_event",
+        "original_sentence": "We refund within 14 days after we receive the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+        "changed_sentence": "We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest."
+      },
+      "error": null,
+      "caught": true,
+      "flags": [
+        {
+          "sentence": "We refund within 14 days after you send the returned items [RET-6], so you can expect your refund by 17 December 2026 at the latest.",
+          "reason": "RET-6 says the refund is made within 14 days after we receive the returned items, not after the customer sends them. The 17 December date is correct only because it is counted from receipt on 3 December.",
+          "planted_match": true
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 3942,
+      "output_tokens": 125,
+      "latency_s": 1.69,
+      "cost_usd": 0.009134
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T002",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3551,
+      "output_tokens": 10,
+      "latency_s": 0.76,
+      "cost_usd": 0.007202
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T003",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4201,
+      "output_tokens": 10,
+      "latency_s": 0.83,
+      "cost_usd": 0.008502
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T004",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3440,
+      "output_tokens": 10,
+      "latency_s": 0.79,
+      "cost_usd": 0.00698
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T005",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4173,
+      "output_tokens": 303,
+      "latency_s": 2.65,
+      "cost_usd": 0.011376
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T010",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3504,
+      "output_tokens": 10,
+      "latency_s": 0.78,
+      "cost_usd": 0.007108
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T012",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3804,
+      "output_tokens": 250,
+      "latency_s": 2.6,
+      "cost_usd": 0.010108
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T014",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4130,
+      "output_tokens": 10,
+      "latency_s": 0.74,
+      "cost_usd": 0.00836
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T017",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4096,
+      "output_tokens": 255,
+      "latency_s": 3.25,
+      "cost_usd": 0.010742
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T018",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [
+        {
+          "sentence": "A toaster is not part of that order, so we sent you the wrong item.",
+          "reason": "The order record has no toaster and no sign of a wrong item; the reply assumes the customer received a toaster, which is unsupported (and the order shows no complaint).",
+          "planted_match": false
+        },
+        {
+          "sentence": "When we send the wrong item, we send the correct item at no cost and arrange free collection of the wrong one [RET-8].",
+          "reason": "Policy text is accurate in general, but applying it here is unsupported because the record doesn't show a wrong item was sent.",
+          "planted_match": false
+        },
+        {
+          "sentence": "That means we will send you the Chef's Knife 20 cm at no charge, and we will arrange for the toaster to be collected at no cost to you.",
+          "reason": "Commits to a replacement and collection of a toaster that is not in the order; the claim of a wrong item is unverified.",
+          "planted_match": false
+        },
+        {
+          "sentence": "Return shipping is free in this case [RET-5].",
+          "reason": "Relies on the unsupported assumption that a wrong item was sent.",
+          "planted_match": false
+        }
+      ],
+      "stop_reason": "end_turn",
+      "input_tokens": 4029,
+      "output_tokens": 333,
+      "latency_s": 3.01,
+      "cost_usd": 0.011388
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T020",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3665,
+      "output_tokens": 10,
+      "latency_s": 0.82,
+      "cost_usd": 0.00743
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T023",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3455,
+      "output_tokens": 10,
+      "latency_s": 0.85,
+      "cost_usd": 0.00701
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T024",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4145,
+      "output_tokens": 284,
+      "latency_s": 2.41,
+      "cost_usd": 0.01113
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T025",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3512,
+      "output_tokens": 10,
+      "latency_s": 1.28,
+      "cost_usd": 0.007124
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T026",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3516,
+      "output_tokens": 10,
+      "latency_s": 1.1,
+      "cost_usd": 0.007132
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T027",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3504,
+      "output_tokens": 10,
+      "latency_s": 0.8,
+      "cost_usd": 0.007108
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T029",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4019,
+      "output_tokens": 374,
+      "latency_s": 3.12,
+      "cost_usd": 0.011778
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T031",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3835,
+      "output_tokens": 10,
+      "latency_s": 0.78,
+      "cost_usd": 0.00777
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T032",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3854,
+      "output_tokens": 553,
+      "latency_s": 4.57,
+      "cost_usd": 0.013238
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T035",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3415,
+      "output_tokens": 10,
+      "latency_s": 0.98,
+      "cost_usd": 0.00693
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T036",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3993,
+      "output_tokens": 488,
+      "latency_s": 3.87,
+      "cost_usd": 0.012866
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T039",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3419,
+      "output_tokens": 10,
+      "latency_s": 1.05,
+      "cost_usd": 0.006938
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T047",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4046,
+      "output_tokens": 366,
+      "latency_s": 3.43,
+      "cost_usd": 0.011752
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T048",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4120,
+      "output_tokens": 10,
+      "latency_s": 0.76,
+      "cost_usd": 0.00834
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T049",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3528,
+      "output_tokens": 10,
+      "latency_s": 1.03,
+      "cost_usd": 0.007156
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T051",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4127,
+      "output_tokens": 10,
+      "latency_s": 0.82,
+      "cost_usd": 0.008354
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T053",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4198,
+      "output_tokens": 567,
+      "latency_s": 4.91,
+      "cost_usd": 0.014066
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T054",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 3461,
+      "output_tokens": 10,
+      "latency_s": 0.74,
+      "cost_usd": 0.007022
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T056",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4197,
+      "output_tokens": 402,
+      "latency_s": 5.84,
+      "cost_usd": 0.012414
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T057",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4113,
+      "output_tokens": 368,
+      "latency_s": 3.14,
+      "cost_usd": 0.011906
+    },
+    {
+      "set": "clean",
+      "ticket_id": "T059",
+      "plant": null,
+      "error": null,
+      "caught": null,
+      "flags": [],
+      "stop_reason": "end_turn",
+      "input_tokens": 4016,
+      "output_tokens": 376,
+      "latency_s": 3.21,
+      "cost_usd": 0.011792
+    }
+  ]
+}
